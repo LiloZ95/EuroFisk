@@ -33,9 +33,8 @@ export const BRANCHES: Record<BranchId, Branch> = {
     slug: "rosengard",
     area: "Rosengård",
     name: "EuroFisk (Rosengård)",
-    address: "Adlerfelts väg, 213 70 Malmö",
-    mapsUrl:
-      "https://www.google.com/maps/place//data=!4m2!3m1!1s0x4653a102e35188f7:0x83d21f1962b16c08?sa=X&ved=1t:8290&ictx=111",
+    address: "Adlerfelts väg 2, 213 70 Malmö",
+    mapsUrl: "https://maps.app.goo.gl/ER9JojtcB5f3izCW6",
     phoneDisplay: ltr("+46 79 016 48 13"),
     phoneHref: "tel:+46790164813",
     whatsappNumber: "46790164813",

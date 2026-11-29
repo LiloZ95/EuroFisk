@@ -1,0 +1,57 @@
+import { ROSENGARD_ASSETS } from "./rosengardAssets";
+import type { Lang } from "./LangContext";
+import { ORDER_ITEM_URLS } from "./ordering";
+
+export interface RosengardDish {
+  key: string;
+  name: Record<Lang, string>;
+  description: Record<Lang, string>;
+  image?: string;
+  menuName: string;
+  orderUrl?: string;
+  contain?: boolean;
+}
+
+const d = (key: string, menuName: string, image: string | undefined, orderUrl: string | undefined, names: Record<Lang, string>, descriptions: Record<Lang, string>, contain = false): RosengardDish => ({ key, menuName, image, orderUrl, name: names, description: descriptions, contain });
+
+export const ROSENGARD_CATEGORIES = [
+  {
+    id: "grill", image: ROSENGARD_ASSETS.grill, leadKey: "grillLead", labelKey: "grilled",
+    items: [
+      d("grilled-gilt-head-bream", "Kolgrillad Guldsparid", ROSENGARD_ASSETS.kgGuldsparid, ORDER_ITEM_URLS.grilledGiltHeadBream, { sv: "Kolgrillad guldsparid", en: "Charcoal-grilled gilt-head bream", ar: "أجاج مشوي على الفحم" }, { sv: "Mild, vit fisk med smak av glöden.", en: "Mild white fish with a taste of the embers.", ar: "سمك أبيض معتدل الطعم بنكهة الجمر." }),
+      d("grilled-prawns", "Kolgrillade Räkor", ROSENGARD_ASSETS.kgRakor, ORDER_ITEM_URLS.grilledPrawns, { sv: "Kolgrillade räkor", en: "Charcoal-grilled shrimp", ar: "روبيان مشوي على الفحم" }, { sv: "Saftiga räkor med grillyta.", en: "Juicy shrimp with a grilled finish.", ar: "روبيان طريّ بلمسة شواء." }),
+      d("grilled-sea-bass", "Kolgrillad Havsaborre", ROSENGARD_ASSETS.kgHavsabborre, ORDER_ITEM_URLS.grilledSeaBass, { sv: "Kolgrillad havsabborre", en: "Charcoal-grilled sea bass", ar: "قاروص مشوي على الفحم" }, { sv: "Fast, vitt kött från kolgrillen.", en: "Firm white flesh from the charcoal grill.", ar: "لحم أبيض متماسك من شواية الفحم." }),
+      d("grilled-salmon", "Kolgrillad Lax", ROSENGARD_ASSETS.kgLax, ORDER_ITEM_URLS.grilledSalmon, { sv: "Kolgrillad lax", en: "Charcoal-grilled salmon", ar: "سلمون مشوي على الفحم" }, { sv: "Rik och saftig lax.", en: "Rich, juicy salmon.", ar: "سلمون غني وطريّ." }),
+    ],
+  },
+  {
+    id: "fried", image: ROSENGARD_ASSETS.kalWide, leadKey: "friedLead", labelKey: "fried",
+    items: [
+      d("fried-sardines", "Friterade Sardiner", ROSENGARD_ASSETS.frSardiner, ORDER_ITEM_URLS.friedSardines, { sv: "Friterade sardiner", en: "Fried sardines", ar: "سردين مقلي" }, { sv: "Små sardiner med fyllig smak.", en: "Small sardines with a full flavour.", ar: "سردين صغير بنكهة غنية." }),
+      d("fried-prawns", "Friterade Räkor", ROSENGARD_ASSETS.frRakor, ORDER_ITEM_URLS.friedPrawns, { sv: "Friterade räkor", en: "Fried shrimp", ar: "روبيان مقلي" }, { sv: "Räkor med gyllene, frasig yta.", en: "Shrimp with a golden, crisp finish.", ar: "روبيان بقشرة ذهبية مقرمشة." }),
+      d("fried-calamari", "Friterade kalamari", ROSENGARD_ASSETS.frKalamari, ORDER_ITEM_URLS.friedCalamari, { sv: "Friterade kalamari", en: "Fried calamari", ar: "كاليماري مقلي" }, { sv: "Frasiga bläckfiskringar med citron att pressa över.", en: "Crispy squid rings with lemon to squeeze over.", ar: "حلقات حبّار مقرمشة مع ليمون." }),
+      d("fried-bream", "Friterad Guldsparid", ROSENGARD_ASSETS.frGuldsparid, ORDER_ITEM_URLS.friedGiltHeadBream, { sv: "Friterad guldsparid", en: "Fried gilt-head bream", ar: "أجاج مقلي" }, { sv: "Saftig, smakrik guldsparid från fritösen.", en: "Juicy, flavourful bream from the fryer.", ar: "أجاج طري وغني بالنكهة من المقلاة." }),
+    ],
+  },
+  {
+    id: "sides", image: undefined, leadKey: "sidesLead", labelKey: "sides",
+    items: [
+      d("fries", "Pommes", ROSENGARD_ASSETS.pommes, undefined, { sv: "Pommes", en: "Fries", ar: "بطاطا مقلية" }, { sv: "Krispiga pommes frites.", en: "Crispy potato fries.", ar: "أصابع بطاطا مقرمشة." }),
+      d("hummus", "Hummus", ROSENGARD_ASSETS.hummus, undefined, { sv: "Hummus", en: "Hummus", ar: "حمّص" }, { sv: "Krämig kikärtsröra.", en: "Creamy chickpea dip.", ar: "غموس حمّص كريمي." }),
+      d("baba-ganoush", "Baba Ganoush", undefined, undefined, { sv: "Baba ganoush", en: "Baba ganoush", ar: "بابا غنوج" }, { sv: "Röra på aubergine.", en: "Aubergine dip.", ar: "غموس من الباذنجان." }),
+    ],
+  },
+  {
+    id: "drinks", image: undefined, leadKey: "drinksLead", labelKey: "drinks",
+    items: [
+      d("cola", "Coca-Cola Original Taste 33cl", ROSENGARD_ASSETS.cola, undefined, { sv: "Coca-Cola Original Taste", en: "Coca-Cola Original Taste", ar: "كوكا كولا الأصلية" }, { sv: "Klassisk cola, 33 cl.", en: "Classic cola, 33 cl.", ar: "كولا كلاسيكية، 33 سل." }, true),
+      d("cola-zero", "Coca-Cola Zero Sugar 33cl", ROSENGARD_ASSETS.colaZero, undefined, { sv: "Coca-Cola Zero Sugar", en: "Coca-Cola Zero Sugar", ar: "كوكا كولا زيرو" }, { sv: "Cola utan socker, 33 cl.", en: "Sugar-free cola, 33 cl.", ar: "كولا بدون سكر، 33 سل." }, true),
+      d("fanta", "Fanta Orange 33cl", ROSENGARD_ASSETS.fanta, undefined, { sv: "Fanta Orange", en: "Fanta Orange", ar: "فانتا برتقال" }, { sv: "Apelsinläsk, 33 cl.", en: "Orange soda, 33 cl.", ar: "مشروب غازي بالبرتقال، 33 سل." }, true),
+      d("sprite", "Sprite 33 cl", ROSENGARD_ASSETS.sprite, undefined, { sv: "Sprite", en: "Sprite", ar: "سبرايت" }, { sv: "Läsk med citron och lime, 33 cl.", en: "Lemon-lime soda, 33 cl.", ar: "مشروب غازي بالليمون والليم، 33 سل." }, true),
+    ],
+  },
+] as const;
+
+export function dishText(dish: RosengardDish, lang: Lang) {
+  return { name: dish.name[lang] ?? dish.name.sv, description: dish.description[lang] ?? dish.description.sv };
+}

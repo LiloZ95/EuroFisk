@@ -22,9 +22,8 @@ export interface Review {
 export const CAPTURED_ON = "2026-08-03";
 
 /**
- * CAPTURED_ON written out in the reader's language. Several reviews are only days old,
- * so "6 days ago" would quietly become a lie — showing the pull date next to them keeps
- * the relative ages honest without inventing exact dates Google never gave us.
+ * CAPTURED_ON written as a month and year in the reader's language. Relative ages from
+ * the source are intentionally not rendered because they drift after the capture.
  */
 export function capturedOnLabel(lang: Lang) {
   // Built from parts rather than Date.parse: an ISO date string is read as UTC midnight,
@@ -33,7 +32,6 @@ export function capturedOnLabel(lang: Lang) {
   return new Intl.DateTimeFormat(lang, {
     year: "numeric",
     month: "long",
-    day: "numeric",
   }).format(new Date(year, month - 1, day));
 }
 

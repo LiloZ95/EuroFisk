@@ -6,7 +6,7 @@
   "scripts": {
     "prebuild": "node scripts/fetch-content.mjs",
     "build": "vite build",
-    "postbuild": "node scripts/prerender-routes.mjs && node scripts/validate-seo.mjs",
+    "postbuild": "vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender-routes.mjs && node scripts/validate-seo.mjs",
     "content": "node scripts/fetch-content.mjs",
     "seo:check": "node scripts/validate-seo.mjs",
     "dev": "vite",

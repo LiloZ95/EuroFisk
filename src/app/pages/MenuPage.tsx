@@ -1,290 +1,41 @@
-import { useEffect, useRef, useState } from "react";
-import { ImageIcon, MapPin, Phone } from "lucide-react";
-import { ImageWithFallback } from "@/app/components/figma/ImageWithFallback";
-import { bundledPhotoFor, foodSpreadImg } from "@/app/lib/images";
-import { FadeIn, FadeUp, FadeUpGroup } from "@/app/lib/animations";
-import { useBranch } from "@/app/lib/BranchContext";
-import { imagesFor } from "@/app/lib/branchImages";
-import { useT } from "@/app/lib/branchCopy";
-import { menuFor } from "@/app/lib/menuContent";
+import { useRef } from "react";
+import { ROSENGARD_ASSETS } from "@/app/lib/rosengardAssets";
+import { useRosengardCopy } from "@/app/lib/rosengardCopy";
+import { ROSENGARD_CATEGORIES, dishText, type RosengardDish } from "@/app/lib/rosengardMenu";
 import { useLang } from "@/app/lib/LangContext";
-import { type MenuCategory, type MenuItem } from "@/app/lib/menuData";
-import { display, sans } from "@/app/lib/styles";
-import { type Translation } from "@/app/lib/translations";
+import { useBranch } from "@/app/lib/BranchContext";
+import { ORDER_ITEM_URLS, SEAFOOD_BOIL_URL } from "@/app/lib/ordering";
+import { RosengardImage, RosengardOrderLink, PageHead } from "@/app/components/rosengard/RosengardShared";
+import { SiteLink } from "@/app/lib/siteRouter";
 
-function MenuHeader({
-  title,
-  subtitle,
-  label,
-}: {
-  title: string;
-  subtitle: string;
-  label: string;
-}) {
-  const { branch, branchId } = useBranch();
+const PHOTO_KEYS: Record<string, string> = {
+  "grilled-gilt-head-bream": "kgGuldsparid", "grilled-prawns": "kgRakor", "grilled-sea-bass": "kgHavsabborre", "grilled-salmon": "kgLax",
+  "fried-sardines": "frSardiner", "fried-prawns": "frRakor", "fried-calamari": "frKalamari", "fried-bream": "frGuldsparid", fries: "pommes", hummus: "hummus",
+};
+
+function DishRow({ dish }: { dish: RosengardDish }) {
   const { lang } = useLang();
-  const menuImage = imagesFor(branchId, lang).menuPlatter;
-
-  return (
-    <div className="bg-primary py-16 text-white lg:py-24">
-      <div
-        className={`mx-auto max-w-6xl px-5 lg:px-10 ${
-          menuImage ? "grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_360px]" : ""
-        }`}
-      >
-        <FadeUp>
-          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-sky-soft" style={sans}>
-            {label}
-          </p>
-          <h1 className="mb-3 text-5xl font-normal lg:text-7xl" style={display}>
-            {title}
-          </h1>
-          <p className="max-w-xl text-white/85" style={sans}>
-            {subtitle}
-          </p>
-          <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-sm font-semibold">
-            <MapPin size={15} aria-hidden="true" />
-            {branch.name}
-          </div>
-        </FadeUp>
-        {menuImage && (
-          <FadeIn delay={0.15}>
-            <div className="aspect-[4/3] overflow-hidden rounded-2xl border border-white/15 bg-white/10 shadow-2xl shadow-black/15">
-              <ImageWithFallback
-                src={menuImage}
-                fallbackSrc={foodSpreadImg}
-                alt=""
-                aria-hidden="true"
-                className="h-full w-full object-cover"
-                decoding="async"
-              />
-            </div>
-          </FadeIn>
-        )}
-      </div>
-    </div>
-  );
-}
-
-function MenuItemCard({
-  item,
-  showPhoto,
-  t,
-}: {
-  item: MenuItem;
-  /** False when no item in the category has a photo — 14 identical dashed circles
-   *  is noise, not a signal. */
-  showPhoto: boolean;
-  t: Translation;
-}) {
-  return (
-    <div className="flex items-center gap-4 rounded-2xl border border-border bg-card p-4">
-      <div className="min-w-0 flex-1">
-        <div className="mb-1 flex flex-wrap items-center gap-2">
-          <span className="text-sm font-semibold leading-tight text-foreground lg:text-base">
-            {item.name}
-          </span>
-          {item.tag && (
-            <span className="flex-shrink-0 rounded-full bg-primary/12 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary">
-              {item.tag}
-            </span>
-          )}
-        </div>
-        {item.arabic && (
-          <p lang="ar" dir="rtl" className="mb-2 w-fit text-base font-semibold leading-tight text-primary/80">
-            {item.arabic}
-          </p>
-        )}
-        {item.desc && (
-          <p className="text-xs leading-relaxed text-muted-foreground">{item.desc}</p>
-        )}
-
-        {item.options?.length ? (
-          <p className="mt-3 text-xs text-muted-foreground">
-            {item.options.map((option) => option.label).join(" · ")}
-          </p>
-        ) : null}
-      </div>
-
-      {!showPhoto ? null : item.photo ? (
-        <div className="h-20 w-20 flex-shrink-0 overflow-hidden rounded-full border-2 border-border shadow-sm lg:h-24 lg:w-24">
-          <ImageWithFallback
-            src={item.photo}
-            fallbackSrc={bundledPhotoFor(item.photo)}
-            alt={item.name}
-            className="h-full w-full object-cover"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-      ) : (
-        <div className="flex h-20 w-20 flex-shrink-0 flex-col items-center justify-center gap-1 rounded-full border-2 border-dashed border-primary/20 bg-primary/8 text-primary/55 lg:h-24 lg:w-24">
-          <ImageIcon size={20} aria-hidden="true" />
-          <span className="px-2 text-center text-[10px] font-semibold leading-tight">
-            {t.photoComing}
-          </span>
-        </div>
-      )}
-    </div>
-  );
-}
-
-/** Browse CMS menu categories and dishes; ordering happens on the external order site. */
-function MenuView({ categories, t }: { categories: MenuCategory[]; t: Translation }) {
-  const { branch } = useBranch();
-  const [activeId, setActiveId] = useState(categories[0].id);
-  const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
-  // Categories are rebuilt on every render, so the effects key off the identity of the
-  // *set* of categories rather than the array itself.
-  const categoryKey = categories.map((category) => category.id).join("|");
-
-  useEffect(() => {
-    setActiveId(categoryKey.split("|")[0]);
-  }, [categoryKey]);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveId(entry.target.id);
-        });
-      },
-      { rootMargin: "-25% 0px -65% 0px" },
-    );
-    Object.values(sectionRefs.current).forEach((element) => element && observer.observe(element));
-    return () => observer.disconnect();
-  }, [categoryKey]);
-
-  const scrollTo = (id: string) =>
-    sectionRefs.current[id]?.scrollIntoView({ behavior: "smooth", block: "start" });
-
-  // A single-entry "jump to section" nav is decoration, not navigation.
-  const showCategoryNav = categories.length > 1;
-
-  const askLink = (className: string) => (
-    <a
-      href={branch.phoneHref}
-      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-primary/20 px-4 text-xs font-semibold text-primary transition-colors hover:bg-primary hover:text-white ${className}`}
-    >
-      <Phone size={14} aria-hidden="true" />
-      {t.menuAsk}
-    </a>
-  );
-
-  return (
-    <>
-      <MenuHeader label={t.menuPageLabel} title={t.menuPageTitle} subtitle={t.menuPageSub} />
-
-      <div className="mx-auto max-w-6xl px-5 py-12 lg:px-10">
-        {showCategoryNav && (
-        <nav
-          aria-label={t.menuCategoriesAria}
-          className="sticky top-16 z-30 -mx-5 mb-8 flex gap-2 overflow-x-auto border-b border-border bg-background/95 px-5 py-3 backdrop-blur-md lg:hidden"
-          style={{ scrollbarWidth: "none" }}
-        >
-          {categories.map((category) => (
-            <button
-              key={category.id}
-              type="button"
-              onClick={() => scrollTo(category.id)}
-              aria-current={activeId === category.id ? "true" : undefined}
-              className={`min-h-11 flex-shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition-all ${
-                activeId === category.id
-                  ? "bg-primary text-white"
-                  : "bg-secondary text-foreground"
-              }`}
-            >
-              {category.label}
-            </button>
-          ))}
-        </nav>
-        )}
-
-        <div className="flex items-start gap-10">
-          {showCategoryNav && (
-          <aside className="sticky top-24 hidden w-52 flex-shrink-0 flex-col gap-1 lg:flex">
-            {categories.map((category) => (
-              <button
-                key={category.id}
-                type="button"
-                onClick={() => scrollTo(category.id)}
-                aria-current={activeId === category.id ? "true" : undefined}
-                className={`min-h-11 rounded-lg px-4 py-2.5 text-start text-sm font-medium transition-all ${
-                  activeId === category.id
-                    ? "bg-primary text-white shadow-sm"
-                    : "text-muted-foreground hover:bg-primary/8 hover:text-primary"
-                }`}
-              >
-                {category.label}
-              </button>
-            ))}
-            <div className="mt-6 flex flex-col gap-3 rounded-xl border border-border bg-card p-4">
-              <p className="text-xs leading-relaxed text-muted-foreground">{t.menuNote}</p>
-              {askLink("w-full")}
-            </div>
-          </aside>
-          )}
-
-          <div className="flex min-w-0 flex-1 flex-col gap-14">
-            {categories.map((category, categoryIndex) => (
-              <section
-                key={category.id}
-                id={category.id}
-                className="scroll-mt-32"
-                ref={(element) => {
-                  sectionRefs.current[category.id] = element;
-                }}
-              >
-                <FadeUp delay={categoryIndex * 0.05}>
-                  <div className="mb-5 flex items-center gap-3">
-                    <h2 className="text-3xl font-normal text-foreground" style={display}>
-                      {category.label}
-                    </h2>
-                    <div className="h-px flex-1 bg-border" />
-                    <span className="flex-shrink-0 text-sm text-muted-foreground">
-                      {category.items.length} {t.menuDishes}
-                    </span>
-                  </div>
-                  {category.note && (
-                    <p className="-mt-2 mb-5 max-w-2xl text-sm text-muted-foreground">
-                      {category.note}
-                    </p>
-                  )}
-                </FadeUp>
-
-                <FadeUpGroup className="grid grid-cols-1 gap-3 sm:grid-cols-2" stagger={0.06}>
-                  {category.items.map((item) => (
-                    <MenuItemCard
-                      key={item.name}
-                      item={item}
-                      showPhoto={category.items.some((entry) => entry.photo)}
-                      t={t}
-                    />
-                  ))}
-                </FadeUpGroup>
-              </section>
-            ))}
-
-            <div className="flex flex-col items-start gap-4 pb-8">
-              <p className="text-sm text-muted-foreground">{t.menuNote}</p>
-              {askLink(showCategoryNav ? "lg:hidden" : "")}
-            </div>
-          </div>
-        </div>
-      </div>
-    </>
-  );
+  const copy = useRosengardCopy();
+  const text = dishText(dish, lang);
+  return <li className="row">
+    {dish.image ? <span className={`row-img dish-photo${dish.contain ? " contain" : ""}`} data-photo={PHOTO_KEYS[dish.key]}><img src={dish.image} alt={text.name} width="640" height="480" loading="lazy" decoding="async" /></span> : <span className="row-img illu" role="img" aria-label={text.name}>◇<span className="illu-tag" aria-hidden="true">{copy.sides}</span></span>}
+    <div className="row-main"><h3 className="row-name">{text.name}</h3>{lang !== "sv" && <p className="row-alt">{copy.inOrderingMenu} <bdi lang="sv">{dish.menuName}</bdi></p>}<p className="row-desc">{text.description}</p>{dish.orderUrl && <div className="row-act"><RosengardOrderLink itemUrl={dish.orderUrl} className="btn-sm btn-outline">{copy.orderShort}</RosengardOrderLink></div>}</div>
+  </li>;
 }
 
 export default function MenuPage() {
-  const { branch } = useBranch();
-  const { lang } = useLang();
-  const t = useT();
-  const categories = menuFor(branch.menuType, lang, t);
+  const copy = useRosengardCopy();
+  const { pathFor } = useBranch();
+  const sectionRefs = useRef<Record<string, HTMLElement | null>>({});
+  const categoryLabel = (key: string) => copy[key as keyof typeof copy] as string;
+  const chipItems = [{ id: "m-sb", label: copy.seafood }, ...ROSENGARD_CATEGORIES.map((category) => ({ id: `m-${category.id}`, label: categoryLabel(category.labelKey) }))];
 
-  return (
-    <div className="min-h-screen pt-16" style={sans}>
-      <MenuView categories={categories} t={t} />
-    </div>
-  );
+  return <>
+    <PageHead eyebrow={copy.menu} title={copy.menuTitle}><p className="lead">{copy.menuLead}</p><div className="actions"><RosengardOrderLink>{copy.menuFull}</RosengardOrderLink></div><p className="note">{copy.menuNote}</p></PageHead>
+    <div className="chipbar"><div className="wrap"><div className="chips-scroll" role="group" aria-label={copy.categories}>{chipItems.map((item) => <button type="button" key={item.id} onClick={() => sectionRefs.current[item.id]?.scrollIntoView({ behavior: "smooth", block: "start" })}>{item.label}</button>)}</div></div></div>
+    <section className="menu-sec" id="m-sb" ref={(element) => { sectionRefs.current["m-sb"] = element; }} aria-labelledby="h-sb"><div className="wrap"><div className="sbcard on-dark"><SiteLink to={pathFor("/seafood-boil")} aria-hidden="true" tabIndex={-1}><img src={ROSENGARD_ASSETS.sbWide} alt="" width="855" height="570" loading="lazy" /></SiteLink><div className="b"><p className="eyebrow">{copy.seafoodEyebrow}</p><h2 id="h-sb">{copy.seafood}</h2><p className="desc">{copy.seafoodContents}</p><p className="label">{copy.sauceLabel}</p><p className="desc" style={{ marginTop: 4 }}>{copy.sauces.join(" · ")}</p><div className="actions"><RosengardOrderLink itemUrl={SEAFOOD_BOIL_URL}>{copy.seafoodOrder}</RosengardOrderLink><SiteLink className="btn btn-ghost" to={pathFor("/seafood-boil")}>{copy.seafoodMore}<span aria-hidden="true">→</span></SiteLink></div></div></div></div></section>
+    {ROSENGARD_CATEGORIES.map((category) => <section className="menu-sec" id={`m-${category.id}`} ref={(element) => { sectionRefs.current[`m-${category.id}`] = element; }} key={category.id} aria-labelledby={`h-${category.id}`}><div className="wrap">{category.image ? <><div className="msh"><figure className="media"><img src={category.image} alt={categoryLabel(category.labelKey)} width="900" height="506" loading="lazy" /></figure><div><h2 id={`h-${category.id}`}>{categoryLabel(category.labelKey)}</h2><p>{categoryLabel(category.leadKey)}</p></div></div><p className="served">{copy.servedWith}</p></> : <><h2 id={`h-${category.id}`} className="msh-plain">{categoryLabel(category.labelKey)}</h2><p className="served" style={{ marginTop: 6 }}>{categoryLabel(category.leadKey)}</p></>}<ul className="rows two">{category.items.map((dish) => <DishRow key={dish.key} dish={dish} />)}</ul>{category.id === "sides" && <p className="cat-note"><span>{copy.addSides}</span><a className="more" href={ORDER_ITEM_URLS.sides} target="_blank" rel="noopener noreferrer">{copy.orderShort} <span aria-hidden="true">↗</span></a></p>}{category.id === "drinks" && <p className="cat-note"><span>{copy.addDrinks}</span><a className="more" href={ORDER_ITEM_URLS.drinks} target="_blank" rel="noopener noreferrer">{copy.orderShort} <span aria-hidden="true">↗</span></a></p>}</div></section>)}
+    <div className="wrap menu-more"><p>{copy.moreDishes}</p><RosengardOrderLink className="btn-outline btn-sm">{copy.menuFull}</RosengardOrderLink></div>
+    <div className="wrap allergy"><p>{copy.allergy}</p></div>
+  </>;
 }

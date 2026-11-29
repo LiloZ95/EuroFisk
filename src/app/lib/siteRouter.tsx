@@ -33,8 +33,9 @@ interface SiteRouterValue {
 const SiteRouterContext = createContext<SiteRouterValue | null>(null);
 const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, "");
 
-function readLocation(): SiteLocation {
-  const browserPath = window.location.pathname;
+function readLocation(initialPath?: string): SiteLocation {
+  const source = initialPath ? new URL(initialPath, "https://www.eurofisk.local") : window.location;
+  const browserPath = source.pathname;
   const pathname =
     BASE_PATH && browserPath.startsWith(BASE_PATH)
       ? browserPath.slice(BASE_PATH.length) || "/"
@@ -47,8 +48,8 @@ function readLocation(): SiteLocation {
 
   return {
     pathname: withLeadingSlash.replace(/\/+$/, "") || "/",
-    search: window.location.search,
-    hash: window.location.hash,
+    search: source.search,
+    hash: source.hash,
   };
 }
 
@@ -83,11 +84,12 @@ function browserHref(to: SiteDestination, current: SiteLocation) {
   const pathname = suffixIndex === -1 ? normalized : normalized.slice(0, suffixIndex);
   const suffix = suffixIndex === -1 ? "" : normalized.slice(suffixIndex);
   const localizedPath = pathForLang(pathname, langFromPath(current.pathname));
-  return `${BASE_PATH}${localizedPath}${suffix}`;
+  const withSlash = localizedPath === "/" || localizedPath.endsWith("/") ? localizedPath : `${localizedPath}/`;
+  return `${BASE_PATH}${withSlash}${suffix}`;
 }
 
-export function SiteRouter({ children }: { children: ReactNode }) {
-  const [location, setLocation] = useState<SiteLocation>(readLocation);
+export function SiteRouter({ children, initialPath }: { children: ReactNode; initialPath?: string }) {
+  const [location, setLocation] = useState<SiteLocation>(() => readLocation(initialPath));
 
   useEffect(() => {
     const onPopState = () => setLocation(readLocation());

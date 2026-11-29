@@ -5,11 +5,12 @@ import { useT } from "./lib/branchCopy";
 import { LangProvider } from "./lib/LangContext";
 import { SiteLink, SiteRouter, useSiteLocation } from "./lib/siteRouter";
 import Root from "./Root";
-import { OrderProvider } from "./lib/OrderContext";
 
-const HomePage = lazy(() => import("./pages/HomePage"));
 const MenuPage = lazy(() => import("./pages/MenuPage"));
-const ReviewsPage = lazy(() => import("./pages/ReviewsPage"));
+const RosengardHomePage = lazy(() => import("./pages/RosengardHomePage"));
+const SeafoodBoilPage = lazy(() => import("./pages/SeafoodBoilPage"));
+const AboutPage = lazy(() => import("./pages/AboutPage"));
+const FindPage = lazy(() => import("./pages/FindPage"));
 
 function NotFoundPage() {
   const { pathFor } = useBranch();
@@ -31,9 +32,11 @@ function SiteRoutes() {
   const pagePath = stripBranchFromPath(pathname);
 
   let page;
-  if (pagePath === "/") page = <HomePage />;
+  if (pagePath === "/") page = <RosengardHomePage />;
   else if (pagePath === "/menu") page = <MenuPage />;
-  else if (pagePath === "/reviews") page = <ReviewsPage />;
+  else if (pagePath === "/seafood-boil") page = <SeafoodBoilPage />;
+  else if (pagePath === "/om-oss" || pagePath === "/about") page = <AboutPage />;
+  else if (pagePath === "/hitta-hit" || pagePath === "/find") page = <FindPage />;
   else page = <NotFoundPage />;
 
   return (
@@ -45,14 +48,16 @@ function SiteRoutes() {
   );
 }
 
-export default function App() {
+export interface AppProps {
+  initialPath?: string;
+}
+
+export default function App({ initialPath }: AppProps = {}) {
   return (
-    <LangProvider>
-      <SiteRouter>
+    <LangProvider initialPath={initialPath}>
+      <SiteRouter initialPath={initialPath}>
         <BranchProvider>
-          <OrderProvider>
-            <SiteRoutes />
-          </OrderProvider>
+          <SiteRoutes />
         </BranchProvider>
       </SiteRouter>
     </LangProvider>

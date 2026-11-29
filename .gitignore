@@ -1,3 +1,9 @@
 node_modules
 dist
+dist-ssr
 .codex-*.log
+tools/claude-bridge/node_modules/
+.agent-bridge/tasks/
+.agent-bridge/results/
+.agent-bridge/logs/
+.agent-bridge-test/

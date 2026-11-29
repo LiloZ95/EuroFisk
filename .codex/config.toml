@@ -1,0 +1,13 @@
+# Project-local Codex configuration for the EuroFisk coordinator.
+
+[agents]
+max_concurrent_threads_per_session = 4
+
+[mcp_servers.claude_bridge]
+enabled = true
+command = "node"
+args = ["tools/claude-bridge/server.mjs"]
+cwd = "."
+startup_timeout_sec = 15.0
+tool_timeout_sec = 1800.0
+supports_parallel_tool_calls = false

@@ -13,7 +13,7 @@ interface BranchContextValue {
 const restaurant: BranchContextValue = {
   branch: BRANCHES.rosengard,
   branchId: "rosengard",
-  pathFor: (pagePath = "/") => branchPath("rosengard", pagePath),
+  pathFor: (pagePath = "/") => pagePath === "/" ? "/" : branchPath("rosengard", pagePath),
 };
 const BranchContext = createContext<BranchContextValue | null>(null);
 

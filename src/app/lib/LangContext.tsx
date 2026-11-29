@@ -61,18 +61,18 @@ interface LangContextType {
 
 const LangContext = createContext<LangContextType>({ lang: "sv", dir: "ltr", setLang: () => {} });
 
-export function LangProvider({ children }: { children: React.ReactNode }) {
+export function LangProvider({ children, initialPath }: { children: React.ReactNode; initialPath?: string }) {
   // The URL is the source of truth. This gives every translation a stable, shareable URL
   // and prevents a crawler (or a shared link) from receiving a language left in storage by
   // an earlier visitor.
   const [lang, setLangState] = useState<Lang>(() =>
-    langFromPath(appPathFromBrowser(window.location.pathname)),
+    langFromPath(initialPath ?? (typeof window === "undefined" ? "/" : appPathFromBrowser(window.location.pathname))),
   );
 
   const dir = dirFor(lang);
 
   const setLang = (nextLang: Lang) => {
-    if (nextLang === lang) return;
+    if (nextLang === lang || typeof window === "undefined") return;
 
     const url = new URL(window.location.href);
     const appPath = appPathFromBrowser(url.pathname);

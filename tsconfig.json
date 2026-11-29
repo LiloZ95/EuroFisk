@@ -24,6 +24,7 @@
   },
   "include": [
     "src/main.tsx",
+    "src/entry-server.tsx",
     "src/app/App.tsx",
     "src/app/Root.tsx",
     "src/app/pages/**/*.tsx",

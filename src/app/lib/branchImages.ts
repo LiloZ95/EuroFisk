@@ -1,5 +1,6 @@
 import type { BranchId } from "./branches";
 import { exteriorImg, heroImg, interiorImg, foodSpreadImg } from "./images";
+import { ROSENGARD_ASSETS } from "./rosengardAssets";
 import { cmsBranch, mediaUrl } from "./cmsContent";
 import type { Lang } from "./LangContext";
 
@@ -26,12 +27,12 @@ export interface BranchImages {
  */
 export const BRANCH_IMAGES: Record<BranchId, BranchImages> = {
   rosengard: {
-    hero: heroImg,
-    founder: heroImg,
-    exterior: exteriorImg,
-    interior: interiorImg,
-    about: exteriorImg,
-    menuPlatter: foodSpreadImg,
+    hero: ROSENGARD_ASSETS.hero,
+    founder: ROSENGARD_ASSETS.pita,
+    exterior: ROSENGARD_ASSETS.rgWide,
+    interior: ROSENGARD_ASSETS.inne,
+    about: ROSENGARD_ASSETS.pita,
+    menuPlatter: ROSENGARD_ASSETS.sbWide,
     heroVideo,
   },
 

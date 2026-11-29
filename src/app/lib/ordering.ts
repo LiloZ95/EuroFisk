@@ -1,2 +1,23 @@
-/** The ordering site handles the customer's fulfillment and checkout. */
-export const ORDER_URL = "https://order.site/eurofisk/sv/swe/malmo/restaurant/eurofisk-rosengrd/items/friterade-ratter-1";
+/** The ordering site handles fulfillment, payment and checkout. */
+export const ORDER_STORE_URL = "https://order.site/eurofisk/sv/swe/malmo/restaurant/eurofisk-rosengrd/";
+export const ORDER_URL = `${ORDER_STORE_URL}items/friterade-ratter-1`;
+export const SEAFOOD_BOIL_URL = `${ORDER_STORE_URL}seafood-boil-itemid-a3b12c6876257e59a5a9519f`;
+
+export const ORDER_ITEM_URLS = {
+  grilledGiltHeadBream: `${ORDER_STORE_URL}kolgrillad-guldsparid-itemid-73ffdd8198f330bf3c33415e`,
+  grilledPrawns: `${ORDER_STORE_URL}kolgrillade-rakor-itemid-f67c2512d0cfe7a38651ed1c`,
+  grilledSeaBass: `${ORDER_STORE_URL}kolgrillad-havsaborre-itemid-0cddcfc55a5e16f653ce4cdb`,
+  grilledSalmon: `${ORDER_STORE_URL}kolgrillad-lax-itemid-2b005cf54c014652ac0810ca`,
+  friedSardines: `${ORDER_STORE_URL}friterade-sardiner-itemid-81bd1a0df256f57df1521081`,
+  friedPrawns: `${ORDER_STORE_URL}friterade-rakor-itemid-efda14be88fb97338311fea7`,
+  friedCalamari: `${ORDER_STORE_URL}friterade-kalamari-itemid-73c04cefd631906eff339cb7`,
+  friedGiltHeadBream: `${ORDER_STORE_URL}friterad-guldsparid-itemid-c08c944f9646a614697e4112`,
+  sides: `${ORDER_STORE_URL}items/tillbehor-4`,
+  drinks: `${ORDER_STORE_URL}items/dryck-5`,
+} as const;
+
+export function localizedOrderUrl(lang: "sv" | "en" | "ar", deliveryMethod?: "takeaway" | "homedelivery") {
+  const localePath = lang === "sv" ? "sv" : lang;
+  const base = `https://order.site/eurofisk/${localePath}/swe/malmo/restaurant/eurofisk-rosengrd/items/friterade-ratter-1`;
+  return deliveryMethod ? `${base}?deliveryMethod=${deliveryMethod}` : base;
+}
