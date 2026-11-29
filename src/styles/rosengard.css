@@ -8,6 +8,8 @@
 html[lang="ar"]{--font:"Cairo",system-ui,-apple-system,"SF Arabic","Geeza Pro","Segoe UI","Noto Sans Arabic",Tahoma,sans-serif}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--hdr) + 16px)}
+/* Lenis animates the scroll itself; CSS smooth scrolling (theme.css) would ease every frame it writes again. */
+html.lenis{scroll-behavior:auto}
 body{margin:0;font-family:var(--font);font-size:16px;line-height:1.55;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 html[lang="ar"] body{line-height:1.75}
 img{max-width:100%;height:auto;display:block}
@@ -129,6 +131,15 @@ h2{font-size:clamp(29px,4.4vw,46px);font-weight:800}
 .tab{flex:none;font-weight:700;font-size:15px;border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:9px 17px;min-height:44px;cursor:pointer}
 .tab:hover{border-color:var(--blue)}
 .tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+/* Tab switch (QuickMenu): a navy copy of the tab row with white labels, laid out exactly like the
+   real row and clipped by GSAP to the sliding pill. It only shows while a switch runs, and the real
+   selected tab looks unselected meanwhile, so the pill is the only selected state on screen. */
+.tab{display:inline-flex;align-items:center;justify-content:center}
+.tabs{position:relative}
+.tabs-ink{position:absolute;inset:0;display:flex;flex-wrap:wrap;gap:inherit;padding:inherit;background:var(--navy);visibility:hidden;pointer-events:none}
+.tabs-ink .tab{background:transparent;border-color:transparent;color:#fff}
+.tabs[data-animating] .tabs-ink{visibility:visible}
+.tabs[data-animating] .tab[aria-selected="true"]{background:#fff;border-color:var(--line);color:var(--navy)}
 .rows{list-style:none;margin:6px 0 0;padding:0;display:grid}
 .row{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:17px 0;border-bottom:1px solid var(--line)}
 .row-name{font-size:17.5px;font-weight:700;letter-spacing:-.01em}

@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { motionRuntime, prefersReducedMotion, type Timeline } from "@/app/lib/motionRuntime";
 import { ROSENGARD_ASSETS } from "@/app/lib/rosengardAssets";
 import { useRosengardCopy } from "@/app/lib/rosengardCopy";
 import { ROSENGARD_CATEGORIES, dishText, type RosengardDish } from "@/app/lib/rosengardMenu";
@@ -104,20 +105,136 @@ function GuestVoices() {
   </section>;
 }
 
+// React 18 warns about layout effects during the prerender; on the server there is nothing to animate anyway.
+const useClientLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+/** A tab's border box in the tab list's padding-box coordinates (the ink layer's coordinates). */
+interface Edges {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+}
+
+const tabEdges = (tab: HTMLElement): Edges => ({
+  x1: tab.offsetLeft,
+  y1: tab.offsetTop,
+  x2: tab.offsetLeft + tab.offsetWidth,
+  y2: tab.offsetTop + tab.offsetHeight,
+});
+
+interface TabSwitch {
+  from: Edges;
+  panelHeight: number;
+}
+
+/**
+ * The home page's menu preview. Switching category slides the selected-tab pill to the new tab,
+ * eases the panel to its new height and staggers the new rows in.
+ *
+ * The pill is drawn by an "ink" layer: a navy copy of the tab row with white labels, clipped to
+ * the pill's shape. While it slides, every label it passes is white on navy inside the pill and
+ * navy on white outside it, so no label is ever lost against the pill. The layer only shows while
+ * a switch runs; at rest the selected tab is plain CSS, which also covers the prerendered page,
+ * people who prefer reduced motion, and clicks made before the animation runtime has loaded.
+ */
+function QuickMenu() {
+  const copy = useRosengardCopy();
+  const { pathFor } = useBranch();
+  const [active, setActive] = useState("grill");
+  const activeCategory = ROSENGARD_CATEGORIES.find((category) => category.id === active) ?? ROSENGARD_CATEGORIES[0];
+  const categoryLabel = (key: string) => copy[key as keyof typeof copy] as string;
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const inkRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const pendingSwitch = useRef<TabSwitch | null>(null);
+  const pill = useRef<Edges | null>(null); // the pill's live edges while a switch is running
+  const timeline = useRef<Timeline | null>(null);
+
+  const select = (id: string) => {
+    if (id === active) return;
+    const motion = motionRuntime();
+    const current = tabsRef.current?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
+    const panel = panelRef.current;
+    if (motion && current && panel && !prefersReducedMotion()) {
+      timeline.current?.kill(); // a quick second click carries on from wherever the pill has got to
+      pendingSwitch.current = { from: pill.current ?? tabEdges(current), panelHeight: panel.offsetHeight };
+    }
+    setActive(id);
+  };
+
+  // Runs after React has swapped the rows but before the browser paints them.
+  useClientLayoutEffect(() => {
+    const before = pendingSwitch.current;
+    pendingSwitch.current = null;
+    const motion = motionRuntime();
+    const tabs = tabsRef.current;
+    const ink = inkRef.current;
+    const panel = panelRef.current;
+    const target = tabs?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
+    if (!before || !motion || !tabs || !ink || !panel || !target) return;
+
+    const to = tabEdges(target);
+    const box = { ...before.from };
+    const width = ink.offsetWidth;
+    const height = ink.offsetHeight;
+    const paint = () => {
+      ink.style.clipPath = `inset(${box.y1}px ${width - box.x2}px ${height - box.y2}px ${box.x1}px round 999px)`;
+    };
+    pill.current = box;
+    tabs.dataset.animating = "";
+    paint();
+
+    // The leading edge sets off a little ahead of the trailing one, so the pill stretches slightly
+    // in the direction it travels and settles back to the tab's shape.
+    const forward = to.x1 >= box.x1;
+    const lead = 0.32;
+    const trail = 0.44;
+    timeline.current = motion.gsap.timeline({
+      onUpdate: paint,
+      onComplete: () => {
+        delete tabs.dataset.animating;
+        ink.style.removeProperty("clip-path");
+        pill.current = null;
+      },
+    })
+      .to(box, { x2: to.x2, duration: forward ? lead : trail, ease: "power3.inOut" }, 0)
+      .to(box, { x1: to.x1, duration: forward ? trail : lead, ease: "power3.inOut" }, 0)
+      .to(box, { y1: to.y1, y2: to.y2, duration: 0.38, ease: "power3.inOut" }, 0)
+      .fromTo(panel, { height: before.panelHeight, overflow: "hidden" }, { height: "auto", duration: 0.4, ease: "power2.inOut", clearProps: "height,overflow" }, 0)
+      .from(panel.querySelectorAll(".row, .cat-note"), { autoAlpha: 0, y: 14, duration: 0.4, ease: "power3.out", stagger: 0.05, clearProps: "opacity,visibility,transform" }, 0.06);
+  }, [active]);
+
+  useEffect(() => () => { timeline.current?.kill(); }, []);
+
+  return <section className="sec quickmenu" aria-labelledby="qm-h"><div className="wrap">
+    <div className="sec-head"><div><p className="eyebrow">{copy.menu}</p><h2 id="qm-h">{copy.menuTitle}</h2></div><SiteLink className="more" to={pathFor("/menu")}>{copy.moreDishes} <span aria-hidden="true">→</span></SiteLink></div>
+    <p className="served">{copy.servedWith}</p>
+    <div ref={tabsRef} className="tabs" role="tablist" aria-label={copy.categories}>
+      {ROSENGARD_CATEGORIES.map((category) => <button key={category.id} type="button" role="tab" className="tab" aria-selected={active === category.id} onClick={() => select(category.id)}>{categoryLabel(category.labelKey)}</button>)}
+      <div ref={inkRef} className="tabs-ink" aria-hidden="true">
+        {ROSENGARD_CATEGORIES.map((category) => <span key={category.id} className="tab">{categoryLabel(category.labelKey)}</span>)}
+      </div>
+    </div>
+    <div ref={panelRef} role="tabpanel" className="compact" tabIndex={0}>
+      <ul className="rows two">{activeCategory.items.map((dish) => <DishRow key={dish.key} dish={dish} order={activeCategory.id === "grill" || activeCategory.id === "fried"} />)}</ul>
+      {activeCategory.id === "sides" && <p className="cat-note">{copy.addSides}</p>}
+      {activeCategory.id === "drinks" && <p className="cat-note">{copy.addDrinks}</p>}
+    </div>
+  </div></section>;
+}
+
 export default function RosengardHomePage() {
   const copy = useRosengardCopy();
   const { pathFor, branch } = useBranch();
   const { lang } = useLang();
-  const [active, setActive] = useState("grill");
-  const activeCategory = useMemo(() => ROSENGARD_CATEGORIES.find((category) => category.id === active) ?? ROSENGARD_CATEGORIES[0], [active]);
-  const categoryLabel = (key: string) => copy[key as keyof typeof copy] as string;
 
   return <>
     <section className="hero on-dark" aria-labelledby="hero-h"><div className="hero-media"><img src={ROSENGARD_ASSETS.hero} alt={copy.heroAlt} width="1440" height="960" {...({ fetchpriority: "high" } as Record<string, string>)} decoding="async" /><TodayHours /></div><div className="hero-body"><div className="hero-inner"><h1 id="hero-h">{copy.heroTitle}</h1><p className="lead">{copy.heroLead}</p><div className="actions"><a className="btn btn-primary" href={ORDER_URL} target="_blank" rel="noopener noreferrer">{copy.order} <span aria-hidden="true">↗</span></a><SiteLink className="btn btn-ghost" to={pathFor("/menu")}>{copy.seeMenu}</SiteLink></div><p className="note">{copy.heroNote}</p>{lang !== "sv" && <p className="small" style={{ color: "#BCD0EA", marginTop: 10 }}>{copy.menuNote}</p>}</div></div></section>
 
     <section className="sec sb-feature" aria-labelledby="sb-h"><div className="wrap sbf"><SiteLink className="sbf-media" to={pathFor("/seafood-boil")} aria-hidden="true" tabIndex={-1}><img src={ROSENGARD_ASSETS.sbWide} alt="" width="855" height="570" /></SiteLink><div><p className="eyebrow">{copy.seafoodEyebrow}</p><h2 id="sb-h">{copy.seafood}</h2><p className="desc">{copy.seafoodContents}</p><p className="label">{copy.sauceLabel}</p><ul className="chips">{copy.sauces.map((sauce) => <li key={sauce}>{sauce}</li>)}</ul><div className="actions"><a className="btn btn-primary" href={SEAFOOD_BOIL_URL} target="_blank" rel="noopener noreferrer">{copy.seafoodOrder} <span aria-hidden="true">↗</span></a><SiteLink className="btn btn-outline" to={pathFor("/seafood-boil")}>{copy.seafoodMore} <span aria-hidden="true">→</span></SiteLink></div></div></div></section>
 
-    <section className="sec quickmenu" aria-labelledby="qm-h"><div className="wrap"><div className="sec-head"><div><p className="eyebrow">{copy.menu}</p><h2 id="qm-h">{copy.menuTitle}</h2></div><SiteLink className="more" to={pathFor("/menu")}>{copy.moreDishes} <span aria-hidden="true">→</span></SiteLink></div><p className="served">{copy.servedWith}</p><div className="tabs" role="tablist" aria-label={copy.categories}>{ROSENGARD_CATEGORIES.map((category) => <button key={category.id} type="button" role="tab" className="tab" aria-selected={active === category.id} onClick={() => setActive(category.id)}>{categoryLabel(category.labelKey)}</button>)}</div><div role="tabpanel" className="compact" tabIndex={0}><ul className="rows two">{activeCategory.items.map((dish) => <DishRow key={dish.key} dish={dish} order={activeCategory.id === "grill" || activeCategory.id === "fried"} />)}</ul>{activeCategory.id === "sides" && <p className="cat-note">{copy.addSides}</p>}{activeCategory.id === "drinks" && <p className="cat-note">{copy.addDrinks}</p>}</div></div></section>
+    <QuickMenu />
 
     <section className="sec find on-dark" aria-labelledby="find-h"><div className="wrap findg"><figure className="media"><img src={ROSENGARD_ASSETS.rgWide} alt="EuroFisk fish wagon in Rosengård" width="1100" height="733" /></figure><div><p className="eyebrow">{copy.findEyebrow}</p><h2 id="find-h">{copy.findTitle}</h2><p className="lead2">{copy.findLead}</p><ContactFacts /><div className="actions"><a className="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=55.5858667,13.0471069" target="_blank" rel="noopener noreferrer">{copy.directions} <span aria-hidden="true">→</span></a><a className="btn btn-ghost" href={branch.phoneHref}>{copy.call}</a></div></div></div></section>
 

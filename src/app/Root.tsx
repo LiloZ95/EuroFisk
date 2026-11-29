@@ -10,6 +10,7 @@ import { fmt } from "@/app/lib/translations";
 import { useRosengardCopy } from "@/app/lib/rosengardCopy";
 import { ROSENGARD_ASSETS } from "@/app/lib/rosengardAssets";
 import { ORDER_URL } from "@/app/lib/ordering";
+import { loadMotion, scrollToTop, startSmoothScroll } from "@/app/lib/motionRuntime";
 import SEO_DATA from "@/content/seo.json";
 
 const SITE_URL = "https://www.eurofisk.se";
@@ -42,8 +43,23 @@ export default function Root({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     setNavOpen(false);
-    if (!location.hash) window.scrollTo(0, 0);
+    if (!location.hash) scrollToTop();
   }, [location.hash, location.pathname]);
+
+  // Load the animation runtime only once the browser is idle, so it never competes with the first paint.
+  useEffect(() => {
+    let stopSmoothScroll = () => {};
+    const start = () => {
+      loadMotion().catch(() => {}); // pages animate once it arrives; until then they switch instantly
+      stopSmoothScroll = startSmoothScroll();
+    };
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(start, { timeout: 2500 });
+      return () => { window.cancelIdleCallback(id); stopSmoothScroll(); };
+    }
+    const id = window.setTimeout(start, 1200);
+    return () => { window.clearTimeout(id); stopSmoothScroll(); };
+  }, []);
 
   useEffect(() => {
     if (!navOpen) return;

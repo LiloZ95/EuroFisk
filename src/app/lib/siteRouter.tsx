@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import { langFromPath, pathForLang } from "./LangContext";
+import { scrollToElement } from "./motionRuntime";
 
 export interface SiteLocation {
   pathname: string;
@@ -100,7 +101,8 @@ export function SiteRouter({ children, initialPath }: { children: ReactNode; ini
   useEffect(() => {
     if (!location.hash) return;
     const frame = window.requestAnimationFrame(() => {
-      document.querySelector(location.hash)?.scrollIntoView({ block: "start" });
+      const target = document.querySelector<HTMLElement>(location.hash);
+      if (target) scrollToElement(target);
     });
     return () => window.cancelAnimationFrame(frame);
   }, [location.pathname, location.search, location.hash]);
