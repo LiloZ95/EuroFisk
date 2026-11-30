@@ -38,7 +38,7 @@ export const ROSENGARD_CATEGORIES = [
     items: [
       d("fries", "Pommes", ROSENGARD_ASSETS.pommes, undefined, { sv: "Pommes", en: "Fries", ar: "بطاطا مقلية" }, { sv: "Krispiga pommes frites.", en: "Crispy potato fries.", ar: "أصابع بطاطا مقرمشة." }),
       d("hummus", "Hummus", ROSENGARD_ASSETS.hummus, undefined, { sv: "Hummus", en: "Hummus", ar: "حمّص" }, { sv: "Krämig kikärtsröra.", en: "Creamy chickpea dip.", ar: "غموس حمّص كريمي." }),
-      d("baba-ganoush", "Baba Ganoush", undefined, undefined, { sv: "Baba ganoush", en: "Baba ganoush", ar: "بابا غنوج" }, { sv: "Röra på aubergine.", en: "Aubergine dip.", ar: "غموس من الباذنجان." }),
+      d("baba-ganoush", "Baba Ganoush", ROSENGARD_ASSETS.babaGanoush, undefined, { sv: "Baba ganoush", en: "Baba ganoush", ar: "بابا غنوج" }, { sv: "Röra på aubergine.", en: "Aubergine dip.", ar: "غموس من الباذنجان." }),
     ],
   },
   {

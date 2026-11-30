@@ -18,6 +18,7 @@ import frKalamari from "@/imports/rosengard/frKalamari.webp";
 import frGuldsparid from "@/imports/rosengard/frGuldsparid.webp";
 import pommes from "@/imports/rosengard/pommes.webp";
 import hummus from "@/imports/rosengard/hummus.webp";
+import babaGanoush from "@/imports/rosengard/babaGanoush.webp";
 import cola from "@/imports/rosengard/cola.webp";
 import colaZero from "@/imports/rosengard/colaZero.webp";
 import fanta from "@/imports/rosengard/fanta.webp";
@@ -26,7 +27,7 @@ import sprite from "@/imports/rosengard/sprite.webp";
 export const ROSENGARD_ASSETS = {
   hero, sbHero, sbWide, grill, kalWide, rgWide, inne, pita, logo, logoW,
   kgGuldsparid, kgRakor, kgHavsabborre, kgLax,
-  frSardiner, frRakor, frKalamari, frGuldsparid, pommes, hummus,
+  frSardiner, frRakor, frKalamari, frGuldsparid, pommes, hummus, babaGanoush,
   cola, colaZero, fanta, sprite,
 } as const;
 

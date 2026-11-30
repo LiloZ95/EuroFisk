@@ -56,7 +56,9 @@
         rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700&display=swap"
       />
-      <style>html, body { height: 100%; margin: 0; } #root { height: 100%; }</style>
+      <!-- min-height, not height: a fixed 100% height capped #root at one screen, and the sticky
+           header can't stick past the end of its parent, so it scrolled away on long pages. -->
+      <style>html, body { min-height: 100%; margin: 0; }</style>
     </head>
 
     <body>
