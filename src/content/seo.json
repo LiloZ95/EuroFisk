@@ -27,14 +27,15 @@
       "prefix": "",
       "dir": "ltr",
       "ogLocale": "sv_SE",
-      "homeTitle": "EuroFisk Malmö | Kolgrillad fisk och skaldjur i Rosengård",
+      "homeTitle": "Kolgrillad och friterad fisk i Rosengård, Malmö | EuroFisk",
       "siteTitle": "EuroFisk Malmö | Kolgrillad fisk och skaldjur i Rosengård",
       "siteDescription": "Kolgrillad och friterad fisk, räkor och Seafood Boil från fiskvagnen på Adlerfelts väg 2 i Rosengård, Malmö.",
       "pages": {"/": "Start", "/menu": "Meny", "/seafood-boil": "Seafood Boil", "/om-oss": "Om oss", "/hitta-hit": "Hitta hit"},
       "pageTitles": {"/menu": "Meny", "/seafood-boil": "Seafood Boil", "/om-oss": "Om oss", "/hitta-hit": "Hitta hit"},
+      "fullTitles": {"/seafood-boil": "Seafood Boil i Malmö – EuroFisk", "/hitta-hit": "Hitta hit – EuroFisk, fisk i Rosengård, Malmö"},
       "descriptions": {
-        "/": "Kolgrillad och friterad fisk, räkor och Seafood Boil från fiskvagnen på Adlerfelts väg 2 i Rosengård, Malmö. Ät på plats, hämta eller få maten hemlevererad.",
-        "/menu": "Kolgrillad guldsparid, havsabborre, lax och räkor. Friterade sardiner, räkor, kalamari och guldsparid. Seafood Boil, tillbehör och dryck hos EuroFisk i Rosengård.",
+        "/": "Kolgrillad och friterad fisk, skaldjur och färsk fisk i Rosengård, Malmö. Beställ hem eller hämta vid vagnen.",
+        "/menu": "Färsk fisk, skaldjur, kolgrillat och Seafood Boil i Malmö. Se hela menyn och beställ hem från EuroFisk i Rosengård.",
         "/seafood-boil": "Seafood Boil hos EuroFisk i Rosengård: räkor, musslor, kräftor och bläckfisk med majs i kryddig cajunsås. Välj sås och beställ för avhämtning eller hemleverans.",
         "/om-oss": "EuroFisk är fiskvagnen på Adlerfelts väg 2 i Rosengård, Malmö. Här lagar vi kolgrillad fisk, friterade skaldjur och Seafood Boil. Ät på plats eller ta med.",
         "/hitta-hit": "Hitta till EuroFisk: Adlerfelts väg 2, 213 70 Malmö. Öppet mån–tis 10–19 och ons–sön 10–20. Vägbeskrivning, telefon och så fungerar avhämtning."

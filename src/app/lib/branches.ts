@@ -12,6 +12,8 @@ export interface Branch {
   address: string;
   mapsUrl: string;
   phoneDisplay: string;
+  /** The number as it is written in Sweden. Shown on the Swedish pages. */
+  phoneDisplaySv: string;
   phoneHref: string;
   whatsappNumber: string;
   menuType: BranchMenuType;
@@ -36,6 +38,7 @@ export const BRANCHES: Record<BranchId, Branch> = {
     address: "Adlerfelts väg 2, 213 70 Malmö",
     mapsUrl: "https://maps.app.goo.gl/ER9JojtcB5f3izCW6",
     phoneDisplay: ltr("+46 79 016 48 13"),
+    phoneDisplaySv: ltr("079-016 48 13"),
     phoneHref: "tel:+46790164813",
     whatsappNumber: "46790164813",
     menuType: "portion",
@@ -60,6 +63,16 @@ export const BRANCHES: Record<BranchId, Branch> = {
   },
 
 };
+
+/** The phone number as shown to the visitor: Swedish pages use the national form. */
+export function phoneDisplayFor(branch: Branch, lang: Lang) {
+  return lang === "sv" ? branch.phoneDisplaySv : branch.phoneDisplay;
+}
+
+/** Opening hours as shown to the visitor: Swedish pages write 10–19 instead of 10:00–19:00. */
+export function hoursTimeFor(time: string, lang: Lang) {
+  return lang === "sv" ? time.replace(/:00/g, "") : time;
+}
 
 export const BRANCH_IDS = Object.keys(BRANCHES) as BranchId[];
 

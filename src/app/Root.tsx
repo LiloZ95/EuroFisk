@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
 import { useT } from "@/app/lib/branchCopy";
 import { useBranch } from "@/app/lib/BranchContext";
-import { branchPath, getBranchIdFromPath, stripBranchFromPath } from "@/app/lib/branches";
+import { branchPath, getBranchIdFromPath, phoneDisplayFor, stripBranchFromPath } from "@/app/lib/branches";
 import { LANGS, pathForLang, stripLangFromPath, useLang, type Lang } from "@/app/lib/LangContext";
 import { LOGO_SIZE } from "@/app/lib/images";
 import { SiteLink, useSiteLocation, type SiteDestination } from "@/app/lib/siteRouter";
@@ -21,13 +21,18 @@ function absoluteSiteUrl(lang: Lang, logicalPath: string) {
   return path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}/`;
 }
 
+/** The pages that exist. Every other address shows the 404 page. */
+const KNOWN_PAGES = ["/", "/menu", "/seafood-boil", "/om-oss", "/about", "/hitta-hit", "/find"];
+
 function LanguageButtons() {
   const { lang, setLang } = useLang();
   const copy = useRosengardCopy();
   const { pathname } = useSiteLocation();
-  const logicalPath = stripLangFromPath(pathname);
+  // On the 404 page the buttons open the start page in that language, not the same missing address.
+  const notFound = !KNOWN_PAGES.includes(stripBranchFromPath(pathname));
+  const logicalPath = notFound ? "/" : stripLangFromPath(pathname);
   return <div className="langs" role="group" aria-label={copy.chooseLanguage}>
-    {LANGS.map((option) => { const raw = pathForLang(logicalPath, option.code); const href = raw === "/" ? "/" : `${raw}/`; return <a key={option.code} className="lang-btn" lang={option.code} href={href} hrefLang={option.code} aria-current={option.code === lang ? "true" : undefined} onClick={(event) => { event.preventDefault(); setLang(option.code); }}>{option.code === "ar" ? "عربي" : option.code.toUpperCase()}</a>; })}
+    {LANGS.map((option) => { const raw = pathForLang(logicalPath, option.code); const href = raw === "/" ? "/" : `${raw}/`; return <a key={option.code} className="lang-btn" lang={option.code} href={href} hrefLang={option.code} aria-current={option.code === lang ? "true" : undefined} onClick={notFound ? undefined : (event) => { event.preventDefault(); setLang(option.code); }}>{option.code === "ar" ? "عربي" : option.code.toUpperCase()}</a>; })}
   </div>;
 }
 
@@ -79,7 +84,9 @@ export default function Root({ children }: { children: ReactNode }) {
     const validPage = ["/", "/menu", "/seafood-boil", "/om-oss", "/hitta-hit"].includes(logicalPage);
     const locale = SEO_DATA.languages[lang];
     const indexable = validPage;
-    const title = !validPage ? `${t.notFoundTitle} | EuroFisk` : logicalPage === "/" ? locale.homeTitle : `${locale.pageTitles[logicalPage as keyof typeof locale.pageTitles]} — EuroFisk Rosengård | Malmö`;
+    // A page can have its whole title written out in seo.json ("fullTitles"). The other pages get the shared ending.
+    const fullTitle = (locale as { fullTitles?: Record<string, string> }).fullTitles?.[logicalPage];
+    const title = !validPage ? `${t.notFoundTitle} | EuroFisk` : logicalPage === "/" ? locale.homeTitle : fullTitle ?? `${locale.pageTitles[logicalPage as keyof typeof locale.pageTitles]} — EuroFisk Rosengård | Malmö`;
     const description = !validPage ? t.notFoundSub : locale.descriptions[logicalPage as keyof typeof locale.descriptions];
     const canonicalLogicalPath = !validPage ? currentLogicalPath : logicalPage === "/" ? "/" : branchPath(branchId, logicalPage);
     const canonical = absoluteSiteUrl(lang, canonicalLogicalPath);
@@ -117,6 +124,6 @@ export default function Root({ children }: { children: ReactNode }) {
       {navOpen && <div id="mobile-navigation" className="mnav"><div className="wrap"><nav aria-label={t.navHome}>{navItems.map((item) => <SiteLink key={item.page} to={item.to} aria-current={currentPage === item.page ? "page" : undefined} onClick={() => setNavOpen(false)}>{item.label}</SiteLink>)}</nav><LanguageButtons /></div></div>}
     </header>
     <main id="content">{children}</main>
-    <footer className="site-footer"><div className="wrap fgrid"><div><img className="flogo" src={ROSENGARD_ASSETS.logoW} alt="EuroFisk" width={LOGO_SIZE.width} height={LOGO_SIZE.height} /><p className="ftag">{fmt(t.footerTagline, { area: branch.area })}</p></div><div><h2>{t.footerContact}</h2><p><a href={branch.mapsUrl} target="_blank" rel="noopener noreferrer">{branch.address}</a></p><p>{branch.hours.summary[lang]}</p><p><a href={branch.phoneHref} dir="ltr">{branch.phoneDisplay}</a></p><p className="social-links"><a href="https://www.instagram.com/euro.fisk/" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://www.facebook.com/Eurofisk" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="https://www.tiktok.com/@eurofisk" target="_blank" rel="noopener noreferrer">TikTok</a></p></div><div><h2>{t.footerNav}</h2><ul>{navItems.map((item) => <li key={item.page}><SiteLink to={item.to}>{item.label}</SiteLink></li>)}</ul></div><div><h2>{copy.order}</h2><a className="btn btn-primary btn-sm" href={ORDER_URL} target="_blank" rel="noopener noreferrer">{copy.order}<span aria-hidden="true">↗</span></a><p className="small">{copy.menuNote}</p></div></div><div className="wrap fbottom"><span>© EuroFisk</span><LanguageButtons /></div></footer>
+    <footer className="site-footer"><div className="wrap fgrid"><div><img className="flogo" src={ROSENGARD_ASSETS.logoW} alt="EuroFisk" width={LOGO_SIZE.width} height={LOGO_SIZE.height} /><p className="ftag">{fmt(t.footerTagline, { area: branch.area })}</p></div><div><h2>{t.footerContact}</h2><p><a href={branch.mapsUrl} target="_blank" rel="noopener noreferrer">{branch.address}</a></p><p>{branch.hours.summary[lang]}</p><p><a href={branch.phoneHref} dir="ltr">{phoneDisplayFor(branch, lang)}</a></p><p className="social-links"><a href="https://www.instagram.com/euro.fisk/" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://www.facebook.com/Eurofisk" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="https://www.tiktok.com/@eurofisk" target="_blank" rel="noopener noreferrer">TikTok</a></p></div><div><h2>{t.footerNav}</h2><ul>{navItems.map((item) => <li key={item.page}><SiteLink to={item.to}>{item.label}</SiteLink></li>)}</ul></div><div><h2>{copy.order}</h2><a className="btn btn-primary btn-sm" href={ORDER_URL} target="_blank" rel="noopener noreferrer">{copy.order}<span aria-hidden="true">↗</span></a><p className="small">{copy.menuNote}</p></div></div><div className="wrap fbottom"><span><bdi>© 2026 Svensk Fiskhandel AB · Org.nr 559392-7345</bdi></span><LanguageButtons /></div></footer>
   </>;
 }

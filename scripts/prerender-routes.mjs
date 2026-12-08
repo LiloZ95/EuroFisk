@@ -9,7 +9,7 @@ const shellPath = join(dist, "index.html");
 const seoPath = join(root, "src/content/seo.json");
 const SITE_URL = "https://www.eurofisk.se";
 const PHONE = "+46 79 016 48 13";
-const ORDER_URL = "https://order.site/eurofisk/sv/swe/malmo/restaurant/eurofisk-rosengrd/items/friterade-ratter-1";
+const ORDER_URL = "https://order.site/eurofisk/sv/swe/malmo/restaurant/eurofisk-rosengrd";
 const LANGUAGES = JSON.parse(readFileSync(seoPath, "utf8")).languages;
 const SEO = JSON.parse(readFileSync(seoPath, "utf8"));
 const LANGUAGE_ORDER = ["sv", "en", "ar"];
@@ -24,7 +24,7 @@ if (!shell || !seoMarker.test(shell)) {
   process.exit(1);
 }
 
-const { render } = await import(pathToFileURL(join(root, "dist-ssr/entry-server.js")).href);
+const { render, heroImage, menuSections } = await import(pathToFileURL(join(root, "dist-ssr/entry-server.js")).href);
 
 function escapeHtml(value) {
   return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -43,7 +43,19 @@ function canonicalUrl(lang, logicalPath) {
 function branchPath(pagePath) { return pagePath === "/" ? "/" : `/rosengard${pagePath}`; }
 function pageTitle(lang, pagePath) {
   const locale = LANGUAGES[lang];
-  return pagePath === "/" ? locale.homeTitle : `${locale.pageTitles[pagePath]} — EuroFisk Rosengård | Malmö`;
+  if (pagePath === "/") return locale.homeTitle;
+  // A page can have its whole title written out in seo.json ("fullTitles"). The other pages get the shared ending.
+  return locale.fullTitles?.[pagePath] ?? `${locale.pageTitles[pagePath]} — EuroFisk Rosengård | Malmö`;
+}
+/** The menu as structured data: one section for each headline on the menu page and one item for each dish, without prices. */
+function menuData(lang) {
+  return {
+    "@type": "Menu", url: canonicalUrl(lang, "/rosengard/menu"), inLanguage: lang,
+    hasMenuSection: menuSections(lang).map((section) => ({
+      "@type": "MenuSection", name: section.name,
+      hasMenuItem: section.items.map((item) => ({ "@type": "MenuItem", name: item.name, description: item.description })),
+    })),
+  };
 }
 function pageDescription(lang, pagePath) { return LANGUAGES[lang].descriptions[pagePath]; }
 function pageName(lang, pagePath) { return LANGUAGES[lang].pages[pagePath]; }
@@ -66,8 +78,9 @@ function structuredData(meta) {
         { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday"], opens: "10:00", closes: "19:00" },
         { "@type": "OpeningHoursSpecification", dayOfWeek: ["Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "10:00", closes: "20:00" },
       ],
-      hasMap: "https://maps.app.goo.gl/ER9JojtcB5f3izCW6", hasMenu: canonicalUrl(meta.lang, "/rosengard/menu"), servesCuisine: ["Seafood", "Fish"],
-      sameAs: ["https://www.instagram.com/euro.fisk/", "https://www.facebook.com/Eurofisk", "https://www.tiktok.com/@eurofisk", "https://www.foodora.se/restaurant/bigm/eurofisk-bigm"], parentOrganization: { "@id": organizationId },
+      hasMap: "https://maps.app.goo.gl/ER9JojtcB5f3izCW6", hasMenu: meta.pagePath === "/menu" ? menuData(meta.lang) : canonicalUrl(meta.lang, "/rosengard/menu"), servesCuisine: ["Seafood", "Fish"],
+      sameAs: ["https://www.instagram.com/euro.fisk/", "https://www.facebook.com/Eurofisk", "https://www.tiktok.com/@eurofisk"], parentOrganization: { "@id": organizationId },
+      potentialAction: { "@type": "OrderAction", target: ORDER_URL }, areaServed: { "@type": "City", name: "Malmö" },
     },
     { "@type": "WebPage", "@id": `${meta.url}#webpage`, url: meta.url, name: meta.title, description: meta.description, inLanguage: meta.lang, isPartOf: { "@id": websiteId }, about: { "@id": businessId }, primaryImageOfPage: { "@type": "ImageObject", url: `${SITE_URL}${SEO.og.image}`, width: SEO.og.width, height: SEO.og.height } },
   ];
@@ -77,8 +90,10 @@ function structuredData(meta) {
   return { "@context": "https://schema.org", "@graph": graph };
 }
 
-function seoBlock(meta, { redirect = false, noCanonical = false, redirectTo = "" } = {}) {
+function seoBlock(meta, { redirect = false, noCanonical = false, redirectTo = "", heroPreload = false } = {}) {
   redirect = redirect || Boolean(redirectTo);
+  // The description of the share picture: the five Swedish pages have a Swedish text, everything else keeps the English one.
+  const shareImageAlt = meta.lang === "sv" && !redirect && !noCanonical ? "Laxfilé och räkor grillas över glödande kol hos EuroFisk i Rosengård, Malmö" : "EuroFisk in Rosengård, Malmö";
   const locale = LANGUAGES[meta.lang];
   const alternates = LANGUAGE_ORDER.map((lang) => `      <link rel="alternate" hreflang="${lang}" href="${escapeHtml(canonicalUrl(lang, meta.logicalPath))}" />`).join("\n");
   const xDefault = `      <link rel="alternate" hreflang="x-default" href="${escapeHtml(canonicalUrl("sv", meta.logicalPath))}" />`;
@@ -104,14 +119,14 @@ ${xDefault}
       <meta property="og:image:type" content="${SEO.og.imageType}" />
       <meta property="og:image:width" content="${SEO.og.width}" />
       <meta property="og:image:height" content="${SEO.og.height}" />
-      <meta property="og:image:alt" content="EuroFisk in Rosengård, Malmö" />
+      <meta property="og:image:alt" content="${escapeHtml(shareImageAlt)}" />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content="${escapeHtml(meta.title)}" />
       <meta name="twitter:description" content="${escapeHtml(meta.description)}" />
       <meta name="twitter:image" content="${SITE_URL}${SEO.og.image}" />
-      <meta name="twitter:image:alt" content="EuroFisk in Rosengård, Malmö" />
+      <meta name="twitter:image:alt" content="${escapeHtml(shareImageAlt)}" />
 ${jsonLd}
-${meta.pagePath === "/" ? `      <link rel="preload" as="image" href="${SITE_URL}${SEO.og.hero}" type="image/webp" fetchpriority="high" />` : ""}
+${heroPreload ? `      <link rel="preload" as="image" href="${escapeHtml(heroImage)}" type="image/webp" fetchpriority="high" />` : ""}
       <!-- SEO_META_END -->`;
 }
 
@@ -132,7 +147,8 @@ const indexablePages = [];
 for (const lang of LANGUAGE_ORDER) {
   const rootMeta = metaFor(lang, "/", "/");
   const rootPath = localizedPath(lang, "/");
-  writeRoute(rootPath, renderHtml(rootMeta, await render(rootPath)));
+  // Only the three start pages show the top picture, so only they preload it.
+  writeRoute(rootPath, renderHtml(rootMeta, await render(rootPath), { heroPreload: true }));
   indexablePages.push(rootMeta);
 
   for (const pagePath of SUBPAGES) {
@@ -187,4 +203,4 @@ writeFileSync(join(dist, "robots.txt"), `# EuroFisk public website\nUser-agent: 
 
 const llms = `# EuroFisk\n\n> EuroFisk is a fish and seafood restaurant in Rosengård, Malmö, Sweden.\n\n## Location\n\n- [EuroFisk Rosengård](${SITE_URL}/): Adlerfelts väg 2, 213 70 Malmö. Monday–Tuesday 10:00–19:00; Wednesday–Sunday 10:00–20:00.\n\n## Canonical pages\n\n- [Menu](${SITE_URL}/rosengard/menu/)\n- [Seafood Boil](${SITE_URL}/rosengard/seafood-boil/)\n- [About us](${SITE_URL}/rosengard/om-oss/)\n- [Find us](${SITE_URL}/rosengard/hitta-hit/)\n\n## Contact\n\nPhone: ${PHONE}. Order online: ${ORDER_URL}.\n`;
 writeFileSync(join(dist, "llms.txt"), llms);
-writeFileSync(join(dist, "llms-full.txt"), `${llms}\n## Menu\n\n- Kolgrillad guldsparid\n- Kolgrillad havsabborre\n- Kolgrillad lax\n- Kolgrillade räkor\n- Friterade sardiner\n- Friterade räkor\n- Friterade kalamari\n- Friterad guldsparid\n- Seafood Boil med räkor, musslor, kräftor, bläckfisk och majs\n- Tillbehör och dryck finns i beställningsmenyn.\n`);
+writeFileSync(join(dist, "llms-full.txt"), `${llms}\n## Menu\n\n- Kolgrillad guldsparid\n- Kolgrillad havsabborre\n- Kolgrillad laxfilé\n- Kolgrillade räkor\n- Friterade sardiner\n- Friterade räkor\n- Friterad rödmullet\n- Friterade bläckfiskringar\n- Friterad guldsparid\n- Seafood Boil med räkor, musslor, kräftor, bläckfisk och majs\n- Tillbehör och dryck finns på beställningssidan.\n`);

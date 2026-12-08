@@ -208,7 +208,7 @@ const sv = {
   seoReviewsDescription: "Läs vad gäster säger om {branch} i Malmö. Se även meny, öppettider och kontaktuppgifter.",
 
   footerNav: "Navigera", footerContact: "Kontakt",
-  footerTagline: "Färsk fisk och skaldjur i {area}, Malmö. Välkommen till oss!",
+  footerTagline: "Kolgrillad och friterad fisk, Seafood Boil och färsk fisk från EuroFisk i Malmö. Välkommen till oss!",
   footerCopy: "EuroFisk. Alla rättigheter förbehållna.",
 };
 

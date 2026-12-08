@@ -100,7 +100,7 @@ h2{font-size:clamp(29px,4.4vw,46px);font-weight:800}
 .hero-body{padding:24px 0 34px}
 .hero-inner{width:min(600px,calc(100% - 40px));margin-inline:auto}
 .hero h1{font-family:var(--hero-font);font-size:clamp(36px,9.2vw,66px);font-weight:600;letter-spacing:-.01em;line-height:1.06}
-.hero .lead{font-family:var(--hero-font);font-weight:400;font-size:clamp(16.5px,2.1vw,19.5px);color:#D6E4F6;margin-top:14px;max-width:32em}
+.hero .lead{font-family:var(--font);font-weight:400;font-size:clamp(16.5px,2.1vw,19.5px);color:#D6E4F6;margin-top:14px;max-width:32em}
 .hero .actions{margin-top:22px}
 .hero .actions .btn{flex:1 1 150px;white-space:nowrap}
 @media (max-width:430px){.hero .actions .btn{padding:0 16px}}
@@ -142,7 +142,7 @@ h2{font-size:clamp(29px,4.4vw,46px);font-weight:800}
 .tabs[data-animating] .tab[aria-selected="true"]{background:#fff;border-color:var(--line);color:var(--navy)}
 .rows{list-style:none;margin:6px 0 0;padding:0;display:grid}
 .row{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:17px 0;border-bottom:1px solid var(--line)}
-.row-name{font-size:17.5px;font-weight:700;letter-spacing:-.01em}
+.row-name{font-size:17.5px;font-weight:800;letter-spacing:-.01em}
 .row-alt{font-size:13px;color:var(--muted);margin-top:2px}
 .row-desc{color:var(--muted);font-size:15px;margin-top:5px;max-width:38em}
 .row-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
@@ -160,6 +160,7 @@ h2{font-size:clamp(29px,4.4vw,46px);font-weight:800}
 .dish-photo[data-photo="kgLax"]{--subject-width:129%;--subject-y:-51%}
 .dish-photo[data-photo="frSardiner"]{--subject-width:119%;--subject-x:-51%}
 .dish-photo[data-photo="frRakor"]{--subject-width:126%;--subject-y:-49.5%}
+.dish-photo[data-photo="frRodmullet"]{--subject-width:128%;--subject-x:-51%;--subject-y:-53%}
 .dish-photo[data-photo="frKalamari"]{--subject-width:151%;--subject-x:-51%;--subject-y:-49.5%}
 .dish-photo[data-photo="frGuldsparid"]{--subject-width:100%;--subject-y:-50.5%}
 .dish-photo[data-photo="pommes"]{--subject-width:159%;--subject-y:-49.5%}
@@ -189,6 +190,8 @@ html[lang="ar"] .illu-tag{font-size:10px}
 html[lang="ar"] .facts dt{letter-spacing:0;font-size:14px}
 .facts dd{margin:5px 0 0;font-size:17.5px;font-weight:600}
 .facts a{color:#fff}
+/* adresslänkar: samma färg som texten runt om, understrukna */
+a.addr-link{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .hours{list-style:none;margin:0;padding:0;display:grid;gap:5px}
 .hours li{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap}
 .hours .day{min-width:9.2em}
@@ -270,10 +273,13 @@ html[lang="ar"] .guest-voices-title{letter-spacing:0;line-height:1.12}
 .chips-scroll::-webkit-scrollbar{display:none}
 .chipbar button{flex:none;font-weight:700;font-size:14.5px;border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
 .chipbar button:hover{border-color:var(--blue);color:var(--blue)}
+/* smala mobiler: alla fem flikar får plats på en rad */
+@media (max-width:430px){.chipbar>.wrap{width:calc(100% - 16px)}.chipbar .chips-scroll{gap:4px;padding:8px 0}.chipbar button{padding:6px;font-size:13px;min-height:38px;letter-spacing:-.01em}}
+@media (max-width:374px){.chipbar button{padding:5px;font-size:12px}}
 .menu-sec{padding:44px 0 6px;scroll-margin-top:calc(var(--hdr) + 72px)}
 .msh{display:grid;gap:18px;align-items:center;margin-bottom:6px}
 .msh .media img{aspect-ratio:2/1}
-.msh h2{font-size:clamp(27px,4vw,40px)}
+.msh h2{font-size:clamp(29px,4.4vw,46px)}
 .msh p{color:var(--muted);margin-top:8px;font-size:16.5px}
 @media (min-width:960px){.msh{grid-template-columns:440px 1fr;gap:40px}.msh .media img{aspect-ratio:16/9}}
 .sbcard{display:grid;border-radius:24px;overflow:hidden;background:var(--navy);color:#fff}
@@ -291,7 +297,7 @@ html[lang="ar"] .guest-voices-title{letter-spacing:0;line-height:1.12}
 .sbp .media{box-shadow:var(--shadow)}
 .sbp .media img{width:100%;height:clamp(180px,30vh,300px);object-position:50% 42%}
 .sb-actions{margin-top:16px}
-.sbp h1{font-size:clamp(42px,8vw,72px);font-weight:800}
+.sbp h1{font-size:clamp(38px,7vw,62px);font-weight:800}
 .sbp .desc{font-size:18.5px}
 .tip{display:flex;gap:10px;align-items:flex-start;background:var(--ice);border-radius:14px;padding:14px 16px;margin-top:16px;font-size:15.5px;color:var(--navy)}
 .tip svg{color:var(--blue);margin-top:3px}
@@ -332,7 +338,7 @@ html[lang="ar"] .guest-voices-title{letter-spacing:0;line-height:1.12}
 .eatin .b{padding:22px}
 .support{color:var(--muted);font-size:15px;margin-top:4px}
 .know{margin-top:12px;padding:28px 0 8px}
-.know>h2{font-size:clamp(27px,4vw,38px)}
+.know>h2{font-size:clamp(29px,4.4vw,46px)}
 .know-grid{display:grid;gap:12px;margin-top:18px}
 .know-grid article{border:1px solid var(--line);border-radius:16px;background:var(--ice-50);padding:18px 20px}
 .know-grid h3{font-size:18px;font-weight:800}
@@ -345,7 +351,7 @@ html[lang="ar"] .hero h1{font-size:clamp(32px,7.4vw,56px)}
 /* om oss */
 .ab-intro{display:grid;gap:26px;align-items:center;padding:34px 0 8px}
 .ab-intro .media img{aspect-ratio:3/2}
-.ab-h2{font-size:clamp(27px,3.8vw,38px)}
+.ab-h2{font-size:clamp(29px,4.4vw,46px)}
 .ab-food{padding:44px 0 8px}
 .ab-cards{display:grid;gap:16px;margin-top:20px}
 .ab-card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff}
