@@ -2,12 +2,12 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import { motionRuntime, prefersReducedMotion, type Timeline } from "@/app/lib/motionRuntime";
 import { ROSENGARD_ASSETS, imageAlt } from "@/app/lib/rosengardAssets";
 import { useRosengardCopy } from "@/app/lib/rosengardCopy";
-import { ROSENGARD_CATEGORIES, dishText, dishesFor, type RosengardDish } from "@/app/lib/rosengardMenu";
+import { ROSENGARD_CATEGORIES, dishText, orderingName, dishesFor, type RosengardDish } from "@/app/lib/rosengardMenu";
 import { SEAFOOD_BOIL_URL, ORDER_ITEM_URLS, ORDER_URL } from "@/app/lib/ordering";
 import { useLang } from "@/app/lib/LangContext";
 import { useBranch } from "@/app/lib/BranchContext";
 import { hoursTimeFor, phoneDisplayFor } from "@/app/lib/branches";
-import { AddressLink, PhoneText, useSwedishQuestions } from "@/app/components/rosengard/RosengardShared";
+import { AddressLink, PhoneText, useAdditionalQuestions } from "@/app/components/rosengard/RosengardShared";
 import { SiteLink } from "@/app/lib/siteRouter";
 import { reviewsFor } from "@/app/lib/reviews";
 import { fmt } from "@/app/lib/translations";
@@ -33,7 +33,7 @@ function DishRow({ dish, order = true }: { dish: RosengardDish; order?: boolean 
   const { lang } = useLang();
   const copy = useRosengardCopy();
   const text = dishText(dish, lang);
-  return <li className="row">{dish.image ? <span className={`row-img dish-photo${dish.contain ? " contain" : ""}`} data-photo={PHOTO_KEYS[dish.key]}><img src={dish.image} alt={imageAlt(lang, dish.image, text.name)} width="640" height="480" loading="lazy" decoding="async" /></span> : <span className="row-img illu" aria-label={text.name}>◇<span className="illu-tag">{copy.sides}</span></span>}<div className="row-main"><h3 className="row-name">{text.name}</h3>{lang !== "sv" && <p className="row-alt">{copy.inOrderingMenu} <bdi lang="sv">{dish.menuName}</bdi></p>}</div>{order && dish.orderUrl && <div className="row-side"><a className="btn btn-sm btn-outline" href={dish.orderUrl} target="_blank" rel="noopener noreferrer">{copy.orderShort} <span aria-hidden="true">↗</span></a></div>}</li>;
+  return <li className="row">{dish.image ? <span className={`row-img dish-photo${dish.contain ? " contain" : ""}`} data-photo={PHOTO_KEYS[dish.key]}><img src={dish.image} alt={imageAlt(lang, dish.image, text.name)} width="640" height="480" loading="lazy" decoding="async" /></span> : <span className="row-img illu" aria-label={text.name}>◇<span className="illu-tag">{copy.sides}</span></span>}<div className="row-main"><h3 className="row-name">{text.name}</h3>{lang !== "sv" && <p className="row-alt">{copy.inOrderingMenu} <bdi lang="sv">{orderingName(dish, lang)}</bdi></p>}</div>{order && dish.orderUrl && <div className="row-side"><a className="btn btn-sm btn-outline" href={dish.orderUrl} target="_blank" rel="noopener noreferrer">{copy.orderShort} <span aria-hidden="true">↗</span></a></div>}</li>;
 }
 
 function ContactFacts() {
@@ -48,7 +48,7 @@ function HomeFaq() {
   const { branch } = useBranch();
   const { lang } = useLang();
   const questions: Array<readonly [string, ReactNode]> = [
-    ...useSwedishQuestions(),
+    ...useAdditionalQuestions(),
     [copy.paymentQuestion, copy.paymentAnswer],
     [copy.halalQuestion, copy.halalAnswer],
     [copy.parkingQuestion, copy.parkingAnswer],

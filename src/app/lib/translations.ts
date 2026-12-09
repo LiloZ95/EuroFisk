@@ -415,7 +415,7 @@ const en: Translation = {
   seoReviewsDescription: "Read what guests say about {branch} in Malmö. You can also view the menu, opening hours and contact details.",
 
   footerNav: "Navigate", footerContact: "Contact",
-  footerTagline: "Fresh fish and seafood in {area}, Malmö. Come visit us!",
+  footerTagline: "Charcoal-grilled and fried fish, Seafood Boil and fresh fish from EuroFisk in Malmö. Come visit us!",
   footerCopy: "EuroFisk. All rights reserved.",
 };
 

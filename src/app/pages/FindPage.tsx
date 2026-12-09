@@ -7,14 +7,14 @@ import { localizedOrderUrl, ORDER_URL } from "@/app/lib/ordering";
 import { useLang } from "@/app/lib/LangContext";
 import { phoneDisplayFor } from "@/app/lib/branches";
 import { fmt } from "@/app/lib/translations";
-import { AddressLink, Hours, PageHead, RosengardImage, RosengardOrderLink, useSwedishQuestions } from "@/app/components/rosengard/RosengardShared";
+import { AddressLink, Hours, PageHead, RosengardImage, RosengardOrderLink, useAdditionalQuestions } from "@/app/components/rosengard/RosengardShared";
 
 export default function FindPage() {
   const copy = useRosengardCopy();
   const { branch } = useBranch();
   const { lang } = useLang();
   const know: Array<readonly [string, ReactNode]> = [
-    ...useSwedishQuestions(),
+    ...useAdditionalQuestions(),
     [copy.paymentQuestion, copy.paymentAnswer],
     [copy.halalQuestion, copy.halalAnswer],
     [copy.parkingQuestion, copy.parkingAnswer],

@@ -47,11 +47,11 @@ export function PhoneText({ text }: { text: string }) {
   return <>{before}<a href={branch.phoneHref} dir="ltr">{phoneDisplayFor(branch, lang)}</a>{after}</>;
 }
 
-/** The three questions that exist in Swedish only for now. They come first in the lists of questions. */
-export function useSwedishQuestions(): Array<readonly [string, ReactNode]> {
+/** The three additional questions reviewed for Swedish and English, shown first. */
+export function useAdditionalQuestions(): Array<readonly [string, ReactNode]> {
   const copy = useRosengardCopy();
   const { lang } = useLang();
-  if (lang !== "sv") return [];
+  if (lang === "ar") return [];
   return [
     [copy.allergyQuestion, <PhoneText text={copy.allergyAnswer} />],
     [copy.deliveryQuestion, copy.deliveryAnswer],

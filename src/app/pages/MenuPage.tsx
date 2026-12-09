@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { ROSENGARD_ASSETS, imageAlt } from "@/app/lib/rosengardAssets";
 import { useRosengardCopy } from "@/app/lib/rosengardCopy";
-import { ROSENGARD_CATEGORIES, dishText, dishesFor, type RosengardDish } from "@/app/lib/rosengardMenu";
+import { ROSENGARD_CATEGORIES, dishText, orderingName, dishesFor, type RosengardDish } from "@/app/lib/rosengardMenu";
 import { useLang } from "@/app/lib/LangContext";
 import { useBranch } from "@/app/lib/BranchContext";
 import { ORDER_ITEM_URLS, SEAFOOD_BOIL_URL } from "@/app/lib/ordering";
@@ -19,7 +19,7 @@ function DishRow({ dish }: { dish: RosengardDish }) {
   const text = dishText(dish, lang);
   return <li className="row">
     {dish.image ? <span className={`row-img dish-photo${dish.contain ? " contain" : ""}`} data-photo={PHOTO_KEYS[dish.key]}><img src={dish.image} alt={imageAlt(lang, dish.image, text.name)} width="640" height="480" loading="lazy" decoding="async" /></span> : <span className="row-img illu" role="img" aria-label={text.name}>◇<span className="illu-tag" aria-hidden="true">{copy.sides}</span></span>}
-    <div className="row-main"><h3 className="row-name">{text.name}</h3>{lang !== "sv" && <p className="row-alt">{copy.inOrderingMenu} <bdi lang="sv">{dish.menuName}</bdi></p>}<p className="row-desc">{text.description}</p>{dish.orderUrl && <div className="row-act"><RosengardOrderLink itemUrl={dish.orderUrl} className="btn-sm btn-outline">{copy.orderShort}</RosengardOrderLink></div>}</div>
+    <div className="row-main"><h3 className="row-name">{text.name}</h3>{lang !== "sv" && <p className="row-alt">{copy.inOrderingMenu} <bdi lang="sv">{orderingName(dish, lang)}</bdi></p>}<p className="row-desc">{text.description}</p>{dish.orderUrl && <div className="row-act"><RosengardOrderLink itemUrl={dish.orderUrl} className="btn-sm btn-outline">{copy.orderShort}</RosengardOrderLink></div>}</div>
   </li>;
 }
 

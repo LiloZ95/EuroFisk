@@ -63,7 +63,36 @@ const ROSENGARD_ALT_SV: Partial<Record<RosengardAsset, string>> = {
 };
 const ALT_SV_BY_SRC = new Map<string, string>(Object.entries(ROSENGARD_ALT_SV).map(([key, alt]) => [ROSENGARD_ASSETS[key as RosengardAsset], alt]));
 
-/** The alt text for a picture: the Swedish pages use the texts above, English and Arabic keep the text they have. */
+const ROSENGARD_ALT_EN: Partial<Record<RosengardAsset, string>> = {
+  hero: "Salmon fillet and shrimp grilling over glowing charcoal at EuroFisk in Rosengård, Malmö",
+  sbWide: "Seafood Boil with shellfish and corn in a spicy Cajun sauce",
+  kgGuldsparid: "Whole charcoal-grilled gilt-head bream with salad, lemon and fried pita bread",
+  kgRakor: "Charcoal-grilled shrimp with salad and lemon",
+  kgHavsabborre: "Charcoal-grilled sea bass on a bed of green salad",
+  kgLax: "Charcoal-grilled salmon fillet with fresh salad and lemon",
+  frSardiner: "Fried sardines with salad and lemon",
+  frRakor: "A portion of crispy fried shrimp to take away",
+  frKalamari: "Fried squid rings with lemon and fried pita bread",
+  frGuldsparid: "Whole fried gilt-head bream with salad and lemon",
+  pommes: "A portion of fries",
+  hummus: "Hummus with olive oil, chickpeas and parsley",
+  babaGanoush: "Baba ganoush with pomegranate seeds and olive oil",
+  cola: "A can of Coca-Cola Original Taste",
+  colaZero: "A can of Coca-Cola Zero Sugar",
+  fanta: "A can of Fanta Orange",
+  sprite: "A can of Sprite",
+  grill: "Whole fish grilling over glowing charcoal",
+  kalWide: "Close-up of fried squid rings with lemon",
+  rgWide: "EuroFisk restaurant at Adlerfelts väg 2 in Rosengård, Malmö",
+  sbHero: "Shrimp being lifted out of a Seafood Boil in Cajun sauce at EuroFisk in Rosengård, Malmö",
+  pita: "Freshly fried pita bread being lifted out of the fryer",
+  inne: "Tables and chairs by the window inside EuroFisk in Rosengård",
+  frRodmullet: "Fried red mullet with lemon and fried pita bread",
+};
+const ALT_EN_BY_SRC = new Map<string, string>(Object.entries(ROSENGARD_ALT_EN).map(([key, alt]) => [ROSENGARD_ASSETS[key as RosengardAsset], alt]));
+
+/** Use the reviewed picture descriptions; Arabic retains its existing fallback text. */
 export function imageAlt(lang: "sv" | "en" | "ar", src: string | undefined, fallback: string) {
-  return lang === "sv" && src ? ALT_SV_BY_SRC.get(src) ?? fallback : fallback;
+  if (!src) return fallback;
+  return (lang === "sv" ? ALT_SV_BY_SRC : lang === "en" ? ALT_EN_BY_SRC : undefined)?.get(src) ?? fallback;
 }

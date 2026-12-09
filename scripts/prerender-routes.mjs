@@ -92,8 +92,12 @@ function structuredData(meta) {
 
 function seoBlock(meta, { redirect = false, noCanonical = false, redirectTo = "", heroPreload = false } = {}) {
   redirect = redirect || Boolean(redirectTo);
-  // The description of the share picture: the five Swedish pages have a Swedish text, everything else keeps the English one.
-  const shareImageAlt = meta.lang === "sv" && !redirect && !noCanonical ? "Laxfilé och räkor grillas över glödande kol hos EuroFisk i Rosengård, Malmö" : "EuroFisk in Rosengård, Malmö";
+  // Reviewed picture descriptions for Swedish and English canonical pages.
+  const shareImageAlt = !redirect && !noCanonical && meta.lang === "sv"
+    ? "Laxfilé och räkor grillas över glödande kol hos EuroFisk i Rosengård, Malmö"
+    : !redirect && !noCanonical && meta.lang === "en"
+      ? "Salmon fillet and shrimp grilling over glowing charcoal at EuroFisk in Rosengård, Malmö"
+      : "EuroFisk in Rosengård, Malmö";
   const locale = LANGUAGES[meta.lang];
   const alternates = LANGUAGE_ORDER.map((lang) => `      <link rel="alternate" hreflang="${lang}" href="${escapeHtml(canonicalUrl(lang, meta.logicalPath))}" />`).join("\n");
   const xDefault = `      <link rel="alternate" hreflang="x-default" href="${escapeHtml(canonicalUrl("sv", meta.logicalPath))}" />`;

@@ -24,9 +24,9 @@ export interface RosengardCopy {
   reviewsLead: string; reviewsSource: string; reviewsTranslated: string; reviewsMore: string; reviewsNote: string; reviewsPrev: string; reviewsNext: string;
   goodToKnowTitle: string; faqTitle: string; paymentQuestion: string; paymentAnswer: string; halalQuestion: string; halalAnswer: string;
   parkingQuestion: string; parkingAnswer: string; cateringQuestion: string; cateringAnswer: string; freshFishQuestion: string; freshFishAnswer: string;
-  /** Start page only. English and Arabic use their menuTitle, findEyebrow, findTitle and findLead (see ROSENGARD_COPY below). */
+  /** Start-page headings. Arabic still uses its shared menu and find-page headings. */
   homeMenuTitle: string; homeFindEyebrow: string; homeFindTitle: string; homeFindLead: string;
-  /** Swedish only for now; these questions are shown on the Swedish pages. */
+  /** Additional questions reviewed for Swedish and English. */
   allergyQuestion: string; allergyAnswer: string; deliveryQuestion: string; deliveryAnswer: string; whereQuestion: string; whereAnswer: string;
 }
 
@@ -60,8 +60,120 @@ const sv: RosengardCopy = {
 
 const en: RosengardCopy = {
   ...sv,
-  home: "Home", menu: "Menu", seafood: "Seafood Boil", about: "About us", find: "Find us", order: "Order food", seeMenu: "See the menu", close: "Close", chooseLanguage: "Choose language",
-  heroTitle: "Charcoal-grilled fish in Rosengård", heroLead: "We grill fish and shrimp over charcoal. Try our crispy squid rings too, or the Seafood Boil in a spicy Cajun sauce.", heroNote: "Pick up at the wagon on Adlerfelts väg 2 or have it delivered – you choose in the ordering menu.", heroAlt: "Salmon and shrimp grilling over glowing charcoal", seafoodEyebrow: "Our signature dish", seafoodContents: "Juicy shrimp, mussels, crayfish and tender squid with sweet corn – all in our rich, spicy Cajun sauce.", sauceLabel: "Choose a sauce when you order", sauces: ["Sriracha mayo", "Lemon and garlic sauce", "Creamy taratour sauce"], seafoodOrder: "Order Seafood Boil", seafoodMore: "More about the dish", generalOrder: "Open the ordering menu", menuTitle: "A selection from our menu", menuLead: "Fish and seafood from the charcoal grill and the fryer – plus our Seafood Boil.", menuNote: "It has every dish and the choice between home delivery and pickup.", menuFull: "Full ordering menu", categories: "Categories", servedWith: "Every dish from the grill and the fryer comes with fried pita bread, fattoush salad, fresh lemon and one sauce of your choice.", moreDishes: "More dishes are in the ordering menu.", allergy: "Allergies or special requests? Ask our staff.", grilled: "Charcoal-grilled", fried: "Fried", sides: "Sides", drinks: "Drinks", grillLead: "Grilled over glowing charcoal.", friedLead: "Crispy shrimp, sardines and squid rings.", sidesLead: "Good with the fish, in the same order.", drinksLead: "33 cl cans.", orderShort: "Order", inOrderingMenu: "In the ordering menu:", addSides: "Add sides in the ordering menu", addDrinks: "Add drinks in the ordering menu", aboutTitle: "About us", aboutLead: "EuroFisk is the fish wagon at Adlerfelts väg 2 in Rosengård. Come for charcoal-grilled fish, crispy fried seafood or our Seafood Boil.", wagonTitle: "The wagon on Adlerfelts väg 2", wagonBody: "This is where you pick up your order, and you’re welcome to eat on site. If you’d rather eat at home, choose home delivery in the ordering menu.", whatWeCook: "What we cook", fromGrill: "From the charcoal grill", fromGrillBody: "Gilt-head bream, sea bass, salmon and prawns that get their flavour from the embers.", fromFryer: "From the fryer", fromFryerBody: "Sardines, shrimp, calamari and bream – fried only once you order.", seafoodDish: "Seafood Boil", seafoodDishBody: "Our seafood dish: shrimp, mussels, crayfish and squid with corn in a spicy Cajun sauce.", storyEyebrow: "From the sea to the embers", storyTitle: "Flavours worth coming back for", storyBody: "We believe really good fish starts long before it reaches the plate. That’s why we put as much care into the ingredients as into the cooking — from the first preparations to the last minute over the embers or in our kitchen.", findEyebrow: "Rosengård, Malmö", findTitle: "Find us", findLead: "The wagon is at Adlerfelts väg 2 in Rosengård. Pick up your order here or eat on site.", address: "Address", hours: "Opening hours", phone: "Phone", directions: "Directions", openMaps: "Open in Google Maps", call: "Call us", pickupTitle: "How pickup works", pickupSteps: ["Tap Order food.", "Choose Avhämtning (pickup) in the ordering menu.", "Collect your food at the wagon on Adlerfelts väg 2."], deliveryTitle: "Home delivery", deliveryBody: "Choose Utkörning (delivery) in the ordering menu and enter your address. You can also follow the delivery there.", eatInTitle: "Eat with us", eatInBody: "You’re welcome to eat on site.", support: "Questions about an order you’ve placed? Delivery and customer support are handled through the ordering menu.", visit: "Visit us", mapLabel: "Adlerfelts väg 2, 213 70 Malmö", todayHours: "Today’s hours", welcomeEyebrow: "Adlerfelts väg 2, Rosengård", welcomeTitle: "Welcome to EuroFisk", welcomeBody: "Choose home delivery or pickup in the ordering menu.", seeMenuFirst: "See the menu first", directLinkFallback: "The direct link to Seafood Boil isn’t working right now. Open the ordering menu to see what’s available today.", share: "Share this dish", copied: "Link copied", shareFail: "Copy the link from the address bar", backToMenu: "Back to the menu", deliveryTipTitle: "Home delivery or pickup?", deliveryTipBody: "You choose in the ordering menu.", reviewsTitle: "What our guests say", reviewsLead: "Google reviews", reviewsSource: "Reviews from Google, collected in", reviewsTranslated: "Translated by Google.", reviewsMore: "See our Google reviews", reviewsNote: "A selection of reviews as published on Google.", reviewsPrev: "Previous review", reviewsNext: "Next review", goodToKnowTitle: "Good to know", faqTitle: "Frequently asked questions", paymentQuestion: "How can I pay?", paymentAnswer: "On site you can pay by card, Swish or cash.", halalQuestion: "Is the food halal?", halalAnswer: "Yes, the food at EuroFisk is halal.", parkingQuestion: "Is there parking?", parkingAnswer: "Yes, there is free parking on site.", cateringQuestion: "Do you take large orders and catering?", cateringAnswer: "Yes. Call us on {phone} or order in the ordering menu.", freshFishQuestion: "Do you sell fresh fish?", freshFishAnswer: "Yes, we also sell fresh raw fish on site.",
+  home: "Home",
+  menu: "Menu",
+  seafood: "Seafood Boil",
+  about: "About us",
+  find: "Find us",
+  order: "Order food",
+  seeMenu: "See the menu",
+  close: "Close",
+  chooseLanguage: "Choose language",
+  heroTitle: "Welcome to EuroFisk in Malmö",
+  heroLead: "EuroFisk is your fish restaurant in Malmö. Here we grill fish and shrimp over charcoal, fry fish and squid rings, and cook Seafood Boil in Cajun sauce. Choose your favourite.",
+  heroNote: "We deliver the food to your door. Order right here.",
+  heroAlt: "Salmon fillet and shrimp grilling over glowing charcoal at EuroFisk in Rosengård, Malmö",
+  seafoodEyebrow: "Our signature dish",
+  seafoodContents: "Juicy shrimp, mussels, crayfish and tender squid with sweet corn – all in our rich, spicy Cajun sauce.",
+  sauceLabel: "Choose a sauce when you order",
+  sauces: ["Sriracha mayo", "Lemon and garlic sauce", "Creamy taratour sauce"],
+  seafoodOrder: "Order Seafood Boil",
+  seafoodMore: "More about the dish",
+  generalOrder: "Open the ordering page",
+  menuTitle: "A selection from our menu",
+  menuLead: "Fish and seafood from the charcoal grill and the fryer – plus our Seafood Boil.",
+  menuNote: "The ordering page has every dish and the choice between home delivery and pickup.",
+  menuFull: "Go to the ordering page",
+  categories: "Categories",
+  servedWith: "Every dish from the grill and the fryer comes with fried pita bread, fattoush salad, fresh lemon and one sauce of your choice.",
+  moreDishes: "More dishes are on the ordering page.",
+  allergy: "Do you have an allergy? Call Rosengård on {phone} before you order.",
+  grilled: "Charcoal-grilled",
+  fried: "Fried",
+  sides: "Sides",
+  drinks: "Drinks",
+  grillLead: "Grilled over glowing charcoal.",
+  friedLead: "Crispy shrimp, sardines and squid rings.",
+  sidesLead: "Good with the fish. Add them to the same order.",
+  drinksLead: "33 cl cans.",
+  orderShort: "Order",
+  inOrderingMenu: "On the ordering page:",
+  addSides: "Add sides on the ordering page",
+  addDrinks: "Add drinks on the ordering page",
+  aboutTitle: "About us",
+  aboutLead: "EuroFisk is the fish restaurant at Adlerfelts väg 2 in Rosengård. Come for charcoal-grilled fish, crispy fried seafood or our Seafood Boil.",
+  wagonTitle: "The restaurant on Adlerfelts väg 2",
+  wagonBody: "This is where you pick up your order, and you’re welcome to eat on site. If you’d rather eat at home, choose home delivery on the ordering page.",
+  whatWeCook: "What we cook",
+  fromGrill: "From the charcoal grill",
+  fromGrillBody: "Gilt-head bream, sea bass, salmon and shrimp that get their flavour from the embers.",
+  fromFryer: "From the fryer",
+  fromFryerBody: "Sardines, shrimp, squid rings and bream – fried only once you order.",
+  seafoodDish: "Seafood Boil",
+  seafoodDishBody: "Our seafood dish: shrimp, mussels, crayfish and squid with corn in a spicy Cajun sauce.",
+  storyEyebrow: "From the sea to the embers",
+  storyTitle: "Flavours worth coming back for",
+  storyBody: "Good fish starts with good ingredients. The same fresh fish that we grill and fry is also sold over the counter.",
+  findEyebrow: "Rosengård, Malmö",
+  findTitle: "Find us",
+  findLead: "We’re at Adlerfelts väg 2 in Rosengård. Pick up your order here or eat on site.",
+  address: "Address",
+  hours: "Opening hours",
+  phone: "Phone",
+  directions: "Directions",
+  openMaps: "Open in Google Maps",
+  call: "Call us",
+  pickupTitle: "How pickup works",
+  pickupSteps: ["Tap Order food.", "Choose Avhämtning (pickup) on the ordering page.", "Collect your food at Adlerfelts väg 2."],
+  deliveryTitle: "Home delivery",
+  deliveryBody: "Choose Utkörning (delivery) on the ordering page and enter your address. You can also follow the delivery there.",
+  eatInTitle: "Eat with us",
+  eatInBody: "You’re welcome to eat on site.",
+  support: "Do you have questions about an order you’ve already placed? Delivery and customer service are handled through the ordering page.",
+  visit: "Visit us",
+  mapLabel: "Adlerfelts väg 2, 213 70 Malmö",
+  todayHours: "Today’s hours",
+  welcomeEyebrow: "Adlerfelts väg 2, Rosengård",
+  welcomeTitle: "Welcome to EuroFisk",
+  welcomeBody: "Choose home delivery or pickup on the ordering page.",
+  seeMenuFirst: "See the menu first",
+  directLinkFallback: "The direct link to Seafood Boil isn’t working right now. Open the ordering page to see what’s available today.",
+  share: "Share this dish",
+  copied: "Link copied",
+  shareFail: "Copy the link from the address bar",
+  backToMenu: "Back to the menu",
+  deliveryTipTitle: "Home delivery or pickup?",
+  deliveryTipBody: "You choose on the ordering page.",
+  reviewsTitle: "What our guests say",
+  reviewsLead: "Google reviews",
+  reviewsSource: "Reviews from Google, collected in",
+  reviewsTranslated: "Translated by Google.",
+  reviewsMore: "See our Google reviews",
+  reviewsNote: "A selection of reviews from Google.",
+  reviewsPrev: "Previous review",
+  reviewsNext: "Next review",
+  goodToKnowTitle: "Good to know",
+  faqTitle: "Frequently asked questions",
+  paymentQuestion: "How can I pay?",
+  paymentAnswer: "On site you can pay by card, Swish or cash.",
+  halalQuestion: "Is the food halal?",
+  halalAnswer: "Yes, the food at EuroFisk is halal.",
+  parkingQuestion: "Is there parking?",
+  parkingAnswer: "Yes, there is free parking on site.",
+  cateringQuestion: "Do you take large orders and catering?",
+  cateringAnswer: "Yes. Call us on {phone} or order on the ordering page.",
+  freshFishQuestion: "Do you sell fresh fish?",
+  freshFishAnswer: "Yes, we also sell fresh raw fish on site.",
+  homeMenuTitle: "Fresh fish, shellfish and Seafood Boil in Malmö",
+  homeFindEyebrow: "Find us",
+  homeFindTitle: "Fish restaurant in Rosengård, Malmö",
+  homeFindLead: "Here you’ll find charcoal-grilled and fried fish, Seafood Boil and fresh fish over the counter. We’re at Adlerfelts väg 2 in Rosengård. Pick up your order here or eat on site.",
+  allergyQuestion: "I have an allergy. What should I do?",
+  allergyAnswer: "Call Rosengård on {phone} before you order.",
+  deliveryQuestion: "Do you deliver?",
+  deliveryAnswer: "Yes. Order on the ordering page and choose Utkörning (delivery), and we’ll deliver the food to you.",
+  whereQuestion: "Where can I find you?",
+  whereAnswer: "In two places in Malmö. At Adlerfelts väg 2 (the Rosengård Centrum car park) we sell cooked food and fresh, raw fish. At Danska vägen 55 (the Abdos car park) we only sell fresh, raw fish.",
 };
 
 const ar: RosengardCopy = {
@@ -70,10 +182,10 @@ const ar: RosengardCopy = {
   heroTitle: "سمك مشوي على الفحم في Rosengård", heroLead: "هنا نشوي السمك والروبيان على الفحم. جرّب أيضاً حلقات الحبّار المقرمشة أو طبق Seafood Boil بصلصة الكاجون الحارّة.", heroNote: "استلم طلبك من العربة في Adlerfelts väg 2 أو اطلب توصيله إلى منزلك، وتختار ذلك في قائمة الطلب.", heroAlt: "سلمون وروبيان يُشويان على جمر الفحم", seafoodEyebrow: "طبقنا المميز", seafoodContents: "روبيان وبلح البحر وجراد البحر وحبّار طري مع ذرة حلوة، في صلصة كاجون غنية وحارّة.", sauceLabel: "اختر الصلصة عند الطلب", sauces: ["مايونيز سريراتشا", "صلصة الليمون والثوم", "صلصة الطرطور الكريمية"], seafoodOrder: "اطلب Seafood Boil", seafoodMore: "المزيد عن الطبق", generalOrder: "افتح قائمة الطلب", menuTitle: "مختارات من قائمتنا", menuLead: "سمك ومأكولات بحرية من شواية الفحم والمقلاة، إضافة إلى طبق Seafood Boil.", menuNote: "فيها كل الأطباق والاختيار بين التوصيل إلى المنزل والاستلام.", menuFull: "قائمة الطلب كاملة", categories: "الفئات", servedWith: "تُقدّم أطباق الشواية والمقلاة مع خبز بيتا مقلي وسلطة فتوش وليمون طازج وصلصة من اختيارك.", moreDishes: "المزيد من الأطباق في قائمة الطلب.", allergy: "هل لديك حساسية أو طلب خاص؟ اسأل العاملين.", grilled: "مشوي على الفحم", fried: "مقلي", sides: "أطباق جانبية", drinks: "مشروبات", grillLead: "مشوي فوق الجمر المتوهج.", friedLead: "روبيان وسردين وحلقات حبّار مقرمشة.", sidesLead: "إضافات لذيذة مع السمك، في الطلب نفسه.", drinksLead: "عبوات 33 سل.", orderShort: "اطلب", inOrderingMenu: "في قائمة الطلب:", addSides: "أضف الأطباق الجانبية في قائمة الطلب", addDrinks: "أضف المشروبات في قائمة الطلب", aboutTitle: "من نحن", aboutLead: "EuroFisk هي عربة السمك في Adlerfelts väg 2 في Rosengård. نقدّم السمك المشوي على الفحم والمأكولات البحرية المقلية وSeafood Boil.", wagonTitle: "العربة في Adlerfelts väg 2", wagonBody: "هنا تستلم طلبك، وأهلاً بك لتناول الطعام في المكان. إذا فضّلت الأكل في المنزل، اختر التوصيل في قائمة الطلب.", whatWeCook: "ماذا نطبخ", fromGrill: "من شواية الفحم", fromGrillBody: "سمك أجاج وقاروص وسلمون وروبيان بنكهة الجمر.", fromFryer: "من المقلاة", fromFryerBody: "سردين وروبيان وكاليماري وأجاج، تُقلى عند الطلب.", seafoodDish: "Seafood Boil", seafoodDishBody: "طبقنا البحري: روبيان وبلح البحر وجراد البحر وحبّار مع ذرة في صلصة كاجون حارّة.", storyEyebrow: "من البحر إلى الجمر", storyTitle: "نكهات تستحق العودة", storyBody: "نؤمن أن السمك الجيد يبدأ قبل وصوله إلى الطبق بوقت طويل. لذلك نعتني بالمكوّنات بقدر عنايتنا بالطهي — من التحضيرات الأولى إلى الدقيقة الأخيرة فوق الجمر أو في مطبخنا.", findEyebrow: "Rosengård، مالمو", findTitle: "كيف تصل إلينا", findLead: "تقف العربة في Adlerfelts väg 2 في Rosengård. استلم طلبك من هنا أو تناول طعامك في المكان.", address: "العنوان", hours: "أوقات العمل", phone: "الهاتف", directions: "الاتجاهات", openMaps: "افتح في خرائط Google", call: "اتصل بنا", pickupTitle: "طريقة الاستلام", pickupSteps: ["اضغط على اطلب الطعام.", "اختر Avhämtning (الاستلام) في قائمة الطلب.", "استلم الطعام من العربة في Adlerfelts väg 2."], deliveryTitle: "التوصيل إلى المنزل", deliveryBody: "اختر Utkörning (التوصيل) في قائمة الطلب وأدخل عنوانك. يمكنك متابعة التوصيل هناك أيضاً.", eatInTitle: "تناول الطعام لدينا", eatInBody: "أهلاً بك لتناول وجبتك في المكان.", support: "هل لديك سؤال عن طلب أرسلته؟ التوصيل ودعم العملاء عبر قائمة الطلب.", visit: "زورونا", mapLabel: "Adlerfelts väg 2، 213 70 Malmö", todayHours: "ساعات العمل اليوم", welcomeEyebrow: "Adlerfelts väg 2، Rosengård", welcomeTitle: "أهلاً بك في EuroFisk", welcomeBody: "اختر التوصيل إلى المنزل أو الاستلام في قائمة الطلب.", seeMenuFirst: "عرض القائمة أولاً", directLinkFallback: "الرابط المباشر إلى Seafood Boil لا يعمل حالياً. افتح قائمة الطلب لترى المتاح اليوم.", share: "شارك الطبق", copied: "تم نسخ الرابط", shareFail: "انسخ الرابط من شريط العنوان", backToMenu: "العودة إلى القائمة", deliveryTipTitle: "توصيل أم استلام؟", deliveryTipBody: "تختار ذلك في قائمة الطلب.", reviewsTitle: "آراء ضيوفنا", reviewsLead: "آراء Google", reviewsSource: "آراء من Google، جُمعت في", reviewsTranslated: "ترجمة Google.", reviewsMore: "شاهد آراء Google", reviewsNote: "مجموعة مختارة من الآراء المنشورة على Google.", reviewsPrev: "التقييم السابق", reviewsNext: "التقييم التالي", goodToKnowTitle: "معلومات مفيدة", faqTitle: "الأسئلة الشائعة", paymentQuestion: "كيف يمكنني الدفع؟", paymentAnswer: "يمكنك الدفع في المكان بالبطاقة أو عبر Swish أو نقداً.", halalQuestion: "هل الطعام حلال؟", halalAnswer: "نعم، الطعام في EuroFisk حلال.", parkingQuestion: "هل يوجد موقف للسيارات؟", parkingAnswer: "نعم، يوجد موقف مجاني للسيارات في المكان.", cateringQuestion: "هل تقبلون الطلبات الكبيرة وطلبات المناسبات؟", cateringAnswer: "نعم. اتصل بنا على {phone} أو اطلب من قائمة الطلب.", freshFishQuestion: "هل تبيعون السمك الطازج؟", freshFishAnswer: "نعم، نبيع أيضاً السمك الطازج غير المطبوخ في المكان.",
 };
 
-// The start page's own headline texts exist in Swedish only. English and Arabic keep the texts they share with the menu and find pages.
+// Arabic keeps the start-page headings shared with its menu and find pages.
 const withSharedHomeTexts = (copy: RosengardCopy): RosengardCopy => ({ ...copy, homeMenuTitle: copy.menuTitle, homeFindEyebrow: copy.findEyebrow, homeFindTitle: copy.findTitle, homeFindLead: copy.findLead });
 
-export const ROSENGARD_COPY: Record<Lang, RosengardCopy> = { sv, en: withSharedHomeTexts(en), ar: withSharedHomeTexts(ar) };
+export const ROSENGARD_COPY: Record<Lang, RosengardCopy> = { sv, en, ar: withSharedHomeTexts(ar) };
 
 export function useRosengardCopy() {
   const { lang } = useLang();

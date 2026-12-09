@@ -3,7 +3,7 @@ import { ROSENGARD_ASSETS, imageAlt } from "@/app/lib/rosengardAssets";
 import { useRosengardCopy } from "@/app/lib/rosengardCopy";
 import { useBranch } from "@/app/lib/BranchContext";
 import { ORDER_URL, SEAFOOD_BOIL_URL } from "@/app/lib/ordering";
-import { ROSENGARD_CATEGORIES, dishText, type RosengardDish } from "@/app/lib/rosengardMenu";
+import { ROSENGARD_CATEGORIES, dishText, orderingName, type RosengardDish } from "@/app/lib/rosengardMenu";
 import { useLang } from "@/app/lib/LangContext";
 import { SiteLink } from "@/app/lib/siteRouter";
 import { AddressLink, PhoneText, RosengardImage, RosengardOrderLink, SauceChips, ShareDish, Hours } from "@/app/components/rosengard/RosengardShared";
@@ -14,7 +14,7 @@ function DishPreview({ dish }: { dish: RosengardDish }) {
   const { lang } = useLang();
   const copy = useRosengardCopy();
   const text = dishText(dish, lang);
-  return <article className="dcard"><span className={`row-img dish-photo${dish.contain ? " contain" : ""}`} data-photo={PHOTO_KEYS[dish.key]}><img src={dish.image ?? ROSENGARD_ASSETS.hero} alt={imageAlt(lang, dish.image, text.name)} width="640" height="480" loading="lazy" /></span><div className="b"><h3 className="row-name">{text.name}</h3><p className="row-desc">{text.description}</p>{lang !== "sv" && <p className="row-alt">{copy.inOrderingMenu} <bdi lang="sv">{dish.menuName}</bdi></p>}<div className="foot">{dish.orderUrl && <RosengardOrderLink itemUrl={dish.orderUrl} className="btn-sm btn-outline">{copy.orderShort}</RosengardOrderLink>}</div></div></article>;
+  return <article className="dcard"><span className={`row-img dish-photo${dish.contain ? " contain" : ""}`} data-photo={PHOTO_KEYS[dish.key]}><img src={dish.image ?? ROSENGARD_ASSETS.hero} alt={imageAlt(lang, dish.image, text.name)} width="640" height="480" loading="lazy" /></span><div className="b"><h3 className="row-name">{text.name}</h3><p className="row-desc">{text.description}</p>{lang !== "sv" && <p className="row-alt">{copy.inOrderingMenu} <bdi lang="sv">{orderingName(dish, lang)}</bdi></p>}<div className="foot">{dish.orderUrl && <RosengardOrderLink itemUrl={dish.orderUrl} className="btn-sm btn-outline">{copy.orderShort}</RosengardOrderLink>}</div></div></article>;
 }
 
 export default function SeafoodBoilPage() {
