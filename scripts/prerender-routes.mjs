@@ -75,8 +75,7 @@ function structuredData(meta) {
       address: { "@type": "PostalAddress", streetAddress: SEO.branches.rosengard.streetAddress, postalCode: SEO.branches.rosengard.postalCode, addressLocality: SEO.branches.rosengard.addressLocality, addressCountry: SEO.branches.rosengard.addressCountry },
       geo: { "@type": "GeoCoordinates", latitude: SEO.branches.rosengard.latitude, longitude: SEO.branches.rosengard.longitude },
       openingHoursSpecification: [
-        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday"], opens: "10:00", closes: "19:00" },
-        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "10:00", closes: "20:00" },
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "10:00", closes: "20:00" },
       ],
       hasMap: "https://maps.app.goo.gl/ER9JojtcB5f3izCW6", hasMenu: meta.pagePath === "/menu" ? menuData(meta.lang) : canonicalUrl(meta.lang, "/rosengard/menu"), servesCuisine: ["Seafood", "Fish"],
       sameAs: ["https://www.instagram.com/euro.fisk/", "https://www.facebook.com/Eurofisk", "https://www.tiktok.com/@eurofisk"], parentOrganization: { "@id": organizationId },
@@ -205,6 +204,6 @@ writeFileSync(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 
 writeFileSync(join(dist, "robots.txt"), `# EuroFisk public website\nUser-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
-const llms = `# EuroFisk\n\n> EuroFisk is a fish and seafood restaurant in Rosengård, Malmö, Sweden.\n\n## Location\n\n- [EuroFisk Rosengård](${SITE_URL}/): Adlerfelts väg 2, 213 70 Malmö. Monday–Tuesday 10:00–19:00; Wednesday–Sunday 10:00–20:00.\n\n## Canonical pages\n\n- [Menu](${SITE_URL}/rosengard/menu/)\n- [Seafood Boil](${SITE_URL}/rosengard/seafood-boil/)\n- [About us](${SITE_URL}/rosengard/om-oss/)\n- [Find us](${SITE_URL}/rosengard/hitta-hit/)\n\n## Contact\n\nPhone: ${PHONE}. Order online: ${ORDER_URL}.\n`;
+const llms = `# EuroFisk\n\n> EuroFisk is a fish and seafood restaurant in Rosengård, Malmö, Sweden.\n\n## Location\n\n- [EuroFisk Rosengård](${SITE_URL}/): Adlerfelts väg 2, 213 70 Malmö. Monday–Sunday 10:00–20:00.\n\n## Canonical pages\n\n- [Menu](${SITE_URL}/rosengard/menu/)\n- [Seafood Boil](${SITE_URL}/rosengard/seafood-boil/)\n- [About us](${SITE_URL}/rosengard/om-oss/)\n- [Find us](${SITE_URL}/rosengard/hitta-hit/)\n\n## Contact\n\nPhone: ${PHONE}. Order online: ${ORDER_URL}.\n`;
 writeFileSync(join(dist, "llms.txt"), llms);
 writeFileSync(join(dist, "llms-full.txt"), `${llms}\n## Menu\n\n- Kolgrillad guldsparid\n- Kolgrillad havsabborre\n- Kolgrillad laxfilé\n- Kolgrillade räkor\n- Friterade sardiner\n- Friterade räkor\n- Friterad rödmullet\n- Friterade bläckfiskringar\n- Friterad guldsparid\n- Seafood Boil med räkor, musslor, kräftor, bläckfisk och majs\n- Tillbehör och dryck finns på beställningssidan.\n`);

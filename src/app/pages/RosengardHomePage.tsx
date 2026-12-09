@@ -22,9 +22,8 @@ function TodayHours() {
   const copy = useRosengardCopy();
   const [time, setTime] = useState<string | null>(null);
   useEffect(() => {
-    const day = new Date().getDay();
-    const row = day === 1 || day === 2 ? branch.hours.rows[0] : branch.hours.rows[1];
-    setTime(row.time);
+    // Every day has the same hours, so the one row is today's row.
+    setTime(branch.hours.rows[0].time);
   }, [branch.hours.rows]);
   return <span className="chip">◷ <span>{copy.todayHours}{time ? <>: <bdi>{time.replace(/:00/g, "")}</bdi></> : null}</span></span>;
 }

@@ -45,17 +45,13 @@ export const BRANCHES: Record<BranchId, Branch> = {
     serviceHours: { opens: "10:00", closes: "20:00" },
     hours: {
       summary: {
-        sv: `Mån–tis ${ltr("10–19")} · Ons–sön ${ltr("10–20")}`,
-        en: `Mon–Tue ${ltr("10am–7pm")} · Wed–Sun ${ltr("10am–8pm")}`,
-        ar: `الإثنين–الثلاثاء ${ltr("10–19")} · الأربعاء–الأحد ${ltr("10–20")}`,
+        sv: `Mån–sön ${ltr("10–20")}`,
+        en: `Mon–Sun ${ltr("10am–8pm")}`,
+        ar: `الإثنين–الأحد ${ltr("10–20")}`,
       },
       rows: [
         {
-          days: { sv: "Måndag–tisdag", en: "Monday–Tuesday", ar: "الإثنين–الثلاثاء" },
-          time: ltr("10:00–19:00"),
-        },
-        {
-          days: { sv: "Onsdag–söndag", en: "Wednesday–Sunday", ar: "الأربعاء–الأحد" },
+          days: { sv: "Måndag–söndag", en: "Monday–Sunday", ar: "الإثنين–الأحد" },
           time: ltr("10:00–20:00"),
         },
       ],

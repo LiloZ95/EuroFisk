@@ -26,8 +26,8 @@ export function Hours() {
   const copy = useRosengardCopy();
   const [today, setToday] = useState<string | null>(null);
   useEffect(() => {
-    const day = new Date().getDay();
-    setToday(day === 1 || day === 2 ? branch.hours.rows[0].time : branch.hours.rows[1].time);
+    // Every day has the same hours, so the one row is today's row.
+    setToday(branch.hours.rows[0].time);
   }, [branch.hours.rows]);
   return <ul className="hours">{branch.hours.rows.map((row) => <li key={row.time} className={row.time === today ? "today" : undefined}><span className="day">{row.days[lang]}</span><bdi className="time" dir="ltr">{hoursTimeFor(row.time, lang)}</bdi>{row.time === today && <em>{copy.todayHours}</em>}</li>)}</ul>;
 }
