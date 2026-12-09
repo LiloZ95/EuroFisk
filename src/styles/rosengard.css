@@ -275,7 +275,7 @@ html[lang="ar"] .guest-voices-title{letter-spacing:0;line-height:1.12}
 .chipbar button:hover{border-color:var(--blue);color:var(--blue)}
 /* smala mobiler: alla fem flikar får plats på en rad */
 @media (max-width:430px){.chipbar>.wrap{width:calc(100% - 16px)}.chipbar .chips-scroll{gap:4px;padding:8px 0}.chipbar button{padding:6px;font-size:13px;min-height:38px;letter-spacing:-.01em}}
-@media (max-width:374px){.chipbar button{padding:5px;font-size:12px}}
+@media (max-width:389px){.chipbar button{padding:5px;font-size:12px}}
 .menu-sec{padding:44px 0 6px;scroll-margin-top:calc(var(--hdr) + 72px)}
 .msh{display:grid;gap:18px;align-items:center;margin-bottom:6px}
 .msh .media img{aspect-ratio:2/1}
