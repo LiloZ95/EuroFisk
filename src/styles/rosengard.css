@@ -144,6 +144,8 @@ h2{font-size:clamp(29px,4.4vw,46px);font-weight:800}
 .row{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:17px 0;border-bottom:1px solid var(--line)}
 .row-name{font-size:17.5px;font-weight:800;letter-spacing:-.01em}
 .row-alt{font-size:13px;color:var(--muted);margin-top:2px}
+.long-word{display:inline-block}
+html[lang="ar"] .long-word{text-align:right}
 .row-desc{color:var(--muted);font-size:15px;margin-top:5px;max-width:38em}
 .row-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
 .compact .row-desc{display:none}

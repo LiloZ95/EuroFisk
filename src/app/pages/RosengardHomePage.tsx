@@ -29,11 +29,22 @@ function TodayHours() {
   return <span className="chip">◷ <span>{copy.todayHours}{time ? <>: <bdi>{time.replace(/:00/g, "")}</bdi></> : null}</span></span>;
 }
 
+/**
+ * "bläckfiskringar" is too long for a narrow row and pushed the order buttons past the edge of the screen.
+ * The word may break as "bläckfisk-ringar", but only when it does not fit on a line of its own.
+ */
+const LONG_WORD = "bläckfiskringar";
+function BreakableName({ name }: { name: string }) {
+  const at = name.indexOf(LONG_WORD);
+  if (at < 0) return <>{name}</>;
+  return <>{name.slice(0, at)}<span className="long-word">{"bläckfisk\u00ADringar"}</span>{name.slice(at + LONG_WORD.length) || null}</>;
+}
+
 function DishRow({ dish, order = true }: { dish: RosengardDish; order?: boolean }) {
   const { lang } = useLang();
   const copy = useRosengardCopy();
   const text = dishText(dish, lang);
-  return <li className="row">{dish.image ? <span className={`row-img dish-photo${dish.contain ? " contain" : ""}`} data-photo={PHOTO_KEYS[dish.key]}><img src={dish.image} alt={imageAlt(lang, dish.image, text.name)} width="640" height="480" loading="lazy" decoding="async" /></span> : <span className="row-img illu" aria-label={text.name}>◇<span className="illu-tag">{copy.sides}</span></span>}<div className="row-main"><h3 className="row-name">{text.name}</h3>{lang !== "sv" && <p className="row-alt">{copy.inOrderingMenu} <bdi lang="sv">{orderingName(dish, lang)}</bdi></p>}</div>{order && dish.orderUrl && <div className="row-side"><a className="btn btn-sm btn-outline" href={dish.orderUrl} target="_blank" rel="noopener noreferrer">{copy.orderShort} <span aria-hidden="true">↗</span></a></div>}</li>;
+  return <li className="row">{dish.image ? <span className={`row-img dish-photo${dish.contain ? " contain" : ""}`} data-photo={PHOTO_KEYS[dish.key]}><img src={dish.image} alt={imageAlt(lang, dish.image, text.name)} width="640" height="480" loading="lazy" decoding="async" /></span> : <span className="row-img illu" aria-label={text.name}>◇<span className="illu-tag">{copy.sides}</span></span>}<div className="row-main"><h3 className="row-name"><BreakableName name={text.name} /></h3>{lang !== "sv" && <p className="row-alt">{copy.inOrderingMenu} <bdi lang="sv"><BreakableName name={orderingName(dish, lang)} /></bdi></p>}</div>{order && dish.orderUrl && <div className="row-side"><a className="btn btn-sm btn-outline" href={dish.orderUrl} target="_blank" rel="noopener noreferrer">{copy.orderShort} <span aria-hidden="true">↗</span></a></div>}</li>;
 }
 
 function ContactFacts() {
