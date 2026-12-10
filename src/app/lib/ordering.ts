@@ -14,6 +14,7 @@ export const ORDER_ITEM_URLS = {
   friedRedMullet: `${ORDER_STORE_URL}friterad-rodmullet-itemid-f75b5ed6df7e3a5b357fd294`,
   friedCalamari: `${ORDER_STORE_URL}friterade-kalamari-itemid-73c04cefd631906eff339cb7`,
   friedGiltHeadBream: `${ORDER_STORE_URL}friterad-guldsparid-itemid-c08c944f9646a614697e4112`,
+  friedSeaBass: `${ORDER_STORE_URL}friterad-havsabborre-itemid-7218498fda6ac0a7b57b3bf0`,
   sides: `${ORDER_STORE_URL}items/tillbehor-4`,
   drinks: `${ORDER_STORE_URL}items/dryck-5`,
 } as const;

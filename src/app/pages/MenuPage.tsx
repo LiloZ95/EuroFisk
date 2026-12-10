@@ -10,7 +10,7 @@ import { SiteLink } from "@/app/lib/siteRouter";
 
 const PHOTO_KEYS: Record<string, string> = {
   "grilled-gilt-head-bream": "kgGuldsparid", "grilled-prawns": "kgRakor", "grilled-sea-bass": "kgHavsabborre", "grilled-salmon": "kgLax",
-  "fried-sardines": "frSardiner", "fried-prawns": "frRakor", "fried-red-mullet": "frRodmullet", "fried-calamari": "frKalamari", "fried-bream": "frGuldsparid", fries: "pommes", hummus: "hummus",
+  "fried-sardines": "frSardiner", "fried-prawns": "frRakor", "fried-red-mullet": "frRodmullet", "fried-calamari": "frKalamari", "fried-bream": "frGuldsparid", "fried-sea-bass": "frHavsabborre", fries: "pommes", hummus: "hummus",
 };
 
 function DishRow({ dish }: { dish: RosengardDish }) {

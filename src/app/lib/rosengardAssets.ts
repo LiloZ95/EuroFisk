@@ -17,6 +17,7 @@ import frRakor from "@/imports/rosengard/friterade-rakor.webp";
 import frKalamari from "@/imports/rosengard/friterade-blackfiskringar.webp";
 import frGuldsparid from "@/imports/rosengard/friterad-guldsparid-med-sallad.webp";
 import frRodmullet from "@/imports/rosengard/friterad-rodmullet.webp";
+import frHavsabborre from "@/imports/rosengard/friterad-havsabborre.webp";
 import pommes from "@/imports/rosengard/pommes-frites.webp";
 import hummus from "@/imports/rosengard/hummus-med-kikartor.webp";
 import babaGanoush from "@/imports/rosengard/baba-ganoush-med-granatapple.webp";
@@ -28,7 +29,7 @@ import sprite from "@/imports/rosengard/sprite-burk.webp";
 export const ROSENGARD_ASSETS = {
   hero, sbHero, sbWide, grill, kalWide, rgWide, inne, pita, logo, logoW,
   kgGuldsparid, kgRakor, kgHavsabborre, kgLax,
-  frSardiner, frRakor, frKalamari, frGuldsparid, frRodmullet, pommes, hummus, babaGanoush,
+  frSardiner, frRakor, frKalamari, frGuldsparid, frRodmullet, frHavsabborre, pommes, hummus, babaGanoush,
   cola, colaZero, fanta, sprite,
 } as const;
 
@@ -60,6 +61,7 @@ const ROSENGARD_ALT_SV: Partial<Record<RosengardAsset, string>> = {
   pita: "Nyfriterat pitabröd lyfts upp ur fritösen",
   inne: "Bord och stolar vid fönstret inne hos EuroFisk i Rosengård",
   frRodmullet: "Friterad rödmullet med citron och friterat pitabröd",
+  frHavsabborre: "Hel friterad havsabborre med sallad, citron och friterat pitabröd",
 };
 const ALT_SV_BY_SRC = new Map<string, string>(Object.entries(ROSENGARD_ALT_SV).map(([key, alt]) => [ROSENGARD_ASSETS[key as RosengardAsset], alt]));
 
@@ -88,6 +90,7 @@ const ROSENGARD_ALT_EN: Partial<Record<RosengardAsset, string>> = {
   pita: "Freshly fried pita bread being lifted out of the fryer",
   inne: "Tables and chairs by the window inside EuroFisk in Rosengård",
   frRodmullet: "Fried red mullet with lemon and fried pita bread",
+  frHavsabborre: "Whole fried sea bass with salad, lemon and fried pita bread",
 };
 const ALT_EN_BY_SRC = new Map<string, string>(Object.entries(ROSENGARD_ALT_EN).map(([key, alt]) => [ROSENGARD_ASSETS[key as RosengardAsset], alt]));
 
