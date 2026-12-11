@@ -50,8 +50,6 @@ export function PhoneText({ text }: { text: string }) {
 /** The three additional questions reviewed for Swedish and English, shown first. */
 export function useAdditionalQuestions(): Array<readonly [string, ReactNode]> {
   const copy = useRosengardCopy();
-  const { lang } = useLang();
-  if (lang === "ar") return [];
   return [
     [copy.allergyQuestion, <PhoneText text={copy.allergyAnswer} />],
     [copy.deliveryQuestion, copy.deliveryAnswer],

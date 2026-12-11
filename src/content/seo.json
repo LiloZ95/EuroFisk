@@ -63,16 +63,17 @@
       "prefix": "/ar",
       "dir": "rtl",
       "ogLocale": "ar_AR",
-      "homeTitle": "EuroFisk مالمو | سمك ومأكولات بحرية مشوية في Rosengård",
+      "homeTitle": "سمك مشوي على الفحم ومقلي في Rosengård، مالمو | EuroFisk",
       "siteTitle": "EuroFisk مالمو | سمك ومأكولات بحرية مشوية في Rosengård",
-      "siteDescription": "سمك مشوي على الفحم ومقلي وروبيان وSeafood Boil من عربة السمك في Adlerfelts väg 2 في Rosengård، مالمو.",
+      "siteDescription": "سمك مشوي على الفحم ومقلي وروبيان وSeafood Boil من مطعم EuroFisk في Adlerfelts väg 2 في Rosengård، مالمو.",
       "pages": {"/": "الرئيسية", "/menu": "القائمة", "/seafood-boil": "Seafood Boil", "/om-oss": "من نحن", "/hitta-hit": "موقعنا"},
       "pageTitles": {"/menu": "القائمة", "/seafood-boil": "Seafood Boil", "/om-oss": "من نحن", "/hitta-hit": "موقعنا"},
+      "fullTitles": {"/seafood-boil": "Seafood Boil في مالمو – EuroFisk", "/hitta-hit": "موقعنا – EuroFisk، سمك في Rosengård، مالمو"},
       "descriptions": {
-        "/": "سمك مشوي على الفحم ومقلي وروبيان وSeafood Boil من عربة السمك في Adlerfelts väg 2 في Rosengård، مالمو. تناول الطعام هنا أو استلمه أو اطلب التوصيل.",
-        "/menu": "أجاج وقاروص وسلمون وروبيان مشوي على الفحم، وسردين وروبيان وكاليماري وأجاج مقلي، مع Seafood Boil والأطباق الجانبية والمشروبات في Rosengård.",
+        "/": "سمك مشوي على الفحم ومقلي ومأكولات بحرية وسمك طازج في Rosengård، مالمو. اطلب التوصيل إلى منزلك أو استلم طلبك من Adlerfelts väg 2.",
+        "/menu": "سمك طازج ومأكولات بحرية وأطباق مشوية على الفحم وSeafood Boil في مالمو. شاهد القائمة كاملة واطلب التوصيل إلى منزلك من EuroFisk في Rosengård.",
         "/seafood-boil": "Seafood Boil في EuroFisk في Rosengård: روبيان وبلح البحر وجراد البحر وحبار مع الذرة في صلصة كاجون حارة. اختر الصلصة واطلب للاستلام أو التوصيل.",
-        "/om-oss": "EuroFisk هي عربة السمك في Adlerfelts väg 2 في Rosengård، مالمو. نقدم السمك المشوي على الفحم والمأكولات البحرية المقلية وSeafood Boil. تناول الطعام هنا أو خذه معك.",
+        "/om-oss": "EuroFisk هو مطعم السمك في Adlerfelts väg 2 في Rosengård، مالمو. نقدم السمك المشوي على الفحم والمأكولات البحرية المقلية وSeafood Boil. تناول الطعام هنا أو خذه معك.",
         "/hitta-hit": "اعثر على EuroFisk في Adlerfelts väg 2، 213 70 Malmö. مفتوح من الإثنين إلى الأحد 10–20. الاتجاهات والهاتف ومعلومات الاستلام."
       }
     }

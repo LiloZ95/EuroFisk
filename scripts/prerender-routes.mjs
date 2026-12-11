@@ -89,14 +89,16 @@ function structuredData(meta) {
   return { "@context": "https://schema.org", "@graph": graph };
 }
 
+const SHARE_IMAGE_ALT = {
+  sv: "Laxfilé och räkor grillas över glödande kol hos EuroFisk i Rosengård, Malmö",
+  en: "Salmon fillet and shrimp grilling over glowing charcoal at EuroFisk in Rosengård, Malmö",
+  ar: "فيليه سلمون وروبيان يُشويان على جمر الفحم في EuroFisk في Rosengård، مالمو",
+};
+
 function seoBlock(meta, { redirect = false, noCanonical = false, redirectTo = "", heroPreload = false } = {}) {
   redirect = redirect || Boolean(redirectTo);
-  // Reviewed picture descriptions for Swedish and English canonical pages.
-  const shareImageAlt = !redirect && !noCanonical && meta.lang === "sv"
-    ? "Laxfilé och räkor grillas över glödande kol hos EuroFisk i Rosengård, Malmö"
-    : !redirect && !noCanonical && meta.lang === "en"
-      ? "Salmon fillet and shrimp grilling over glowing charcoal at EuroFisk in Rosengård, Malmö"
-      : "EuroFisk in Rosengård, Malmö";
+  // Reviewed picture descriptions for the canonical pages.
+  const shareImageAlt = (!redirect && !noCanonical && SHARE_IMAGE_ALT[meta.lang]) || "EuroFisk in Rosengård, Malmö";
   const locale = LANGUAGES[meta.lang];
   const alternates = LANGUAGE_ORDER.map((lang) => `      <link rel="alternate" hreflang="${lang}" href="${escapeHtml(canonicalUrl(lang, meta.logicalPath))}" />`).join("\n");
   const xDefault = `      <link rel="alternate" hreflang="x-default" href="${escapeHtml(canonicalUrl("sv", meta.logicalPath))}" />`;

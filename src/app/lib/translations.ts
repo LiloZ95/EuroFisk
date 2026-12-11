@@ -620,7 +620,7 @@ const ar: Translation = {
   seoReviewsDescription: "اقرأ آراء الزوّار حول {branch} في مالمو. ويمكنك أيضاً الاطلاع على القائمة وساعات العمل وبيانات التواصل.",
 
   footerNav: "تصفّح", footerContact: "تواصل",
-  footerTagline: "سمك ومأكولات بحرية طازجة في {area}، مالمو. أهلاً وسهلاً بك!",
+  footerTagline: "سمك مشوي على الفحم ومقلي وSeafood Boil وسمك طازج من EuroFisk في مالمو. أهلاً وسهلاً بك!",
   footerCopy: "EuroFisk. جميع الحقوق محفوظة.",
 };
 

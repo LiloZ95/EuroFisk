@@ -63,8 +63,6 @@ const ROSENGARD_ALT_SV: Partial<Record<RosengardAsset, string>> = {
   frRodmullet: "Friterad rödmullet med citron och friterat pitabröd",
   frHavsabborre: "Hel friterad havsabborre med sallad, citron och friterat pitabröd",
 };
-const ALT_SV_BY_SRC = new Map<string, string>(Object.entries(ROSENGARD_ALT_SV).map(([key, alt]) => [ROSENGARD_ASSETS[key as RosengardAsset], alt]));
-
 const ROSENGARD_ALT_EN: Partial<Record<RosengardAsset, string>> = {
   hero: "Salmon fillet and shrimp grilling over glowing charcoal at EuroFisk in Rosengård, Malmö",
   sbWide: "Seafood Boil with shellfish and corn in a spicy Cajun sauce",
@@ -92,10 +90,40 @@ const ROSENGARD_ALT_EN: Partial<Record<RosengardAsset, string>> = {
   frRodmullet: "Fried red mullet with lemon and fried pita bread",
   frHavsabborre: "Whole fried sea bass with salad, lemon and fried pita bread",
 };
-const ALT_EN_BY_SRC = new Map<string, string>(Object.entries(ROSENGARD_ALT_EN).map(([key, alt]) => [ROSENGARD_ASSETS[key as RosengardAsset], alt]));
 
-/** Use the reviewed picture descriptions; Arabic retains its existing fallback text. */
+const ROSENGARD_ALT_AR: Partial<Record<RosengardAsset, string>> = {
+  hero: "فيليه سلمون وروبيان يُشويان على جمر الفحم في EuroFisk في Rosengård، مالمو",
+  sbWide: "Seafood Boil مع مأكولات بحرية وذرة في صلصة كاجون حارّة",
+  kgGuldsparid: "سمكة أجاج كاملة مشوية على الفحم مع سلطة وليمون وخبز بيتا مقلي",
+  kgRakor: "روبيان مشوي على الفحم مع سلطة وليمون",
+  kgHavsabborre: "قاروص مشوي على الفحم فوق طبقة من السلطة الخضراء",
+  kgLax: "فيليه سلمون مشوي على الفحم مع سلطة طازجة وليمون",
+  frSardiner: "سردين مقلي مع سلطة وليمون",
+  frRakor: "حصّة من الروبيان المقلي المقرمش لتأخذها معك",
+  frKalamari: "حلقات حبّار مقلية مع ليمون وخبز بيتا مقلي",
+  frGuldsparid: "سمكة أجاج كاملة مقلية مع سلطة وليمون",
+  pommes: "حصّة من البطاطا المقلية",
+  hummus: "حمّص مع زيت الزيتون وحبّات الحمّص والبقدونس",
+  babaGanoush: "بابا غنوج مع حبّات الرمّان وزيت الزيتون",
+  cola: "علبة كوكا كولا الأصلية",
+  colaZero: "علبة كوكا كولا زيرو",
+  fanta: "علبة فانتا برتقال",
+  sprite: "علبة سبرايت",
+  grill: "أسماك كاملة تُشوى على جمر الفحم",
+  kalWide: "لقطة قريبة لحلقات حبّار مقلية مع ليمون",
+  rgWide: "مطعم EuroFisk في Adlerfelts väg 2 في Rosengård، مالمو",
+  sbHero: "روبيان يُرفع من طبق Seafood Boil بصلصة الكاجون في EuroFisk في Rosengård، مالمو",
+  pita: "خبز بيتا مقلي للتوّ يُرفع من المقلاة",
+  inne: "طاولات وكراسٍ بجانب النافذة داخل EuroFisk في Rosengård",
+  frRodmullet: "سلطان إبراهيم مقلي مع ليمون وخبز بيتا مقلي",
+  frHavsabborre: "سمكة قاروص كاملة مقلية مع سلطة وليمون وخبز بيتا مقلي",
+};
+
+const altBySrc = (alts: Partial<Record<RosengardAsset, string>>) => new Map<string, string>(Object.entries(alts).map(([key, alt]) => [ROSENGARD_ASSETS[key as RosengardAsset], alt]));
+const ALT_BY_SRC = { sv: altBySrc(ROSENGARD_ALT_SV), en: altBySrc(ROSENGARD_ALT_EN), ar: altBySrc(ROSENGARD_ALT_AR) };
+
+/** Use the reviewed picture descriptions. */
 export function imageAlt(lang: "sv" | "en" | "ar", src: string | undefined, fallback: string) {
   if (!src) return fallback;
-  return (lang === "sv" ? ALT_SV_BY_SRC : lang === "en" ? ALT_EN_BY_SRC : undefined)?.get(src) ?? fallback;
+  return ALT_BY_SRC[lang].get(src) ?? fallback;
 }
