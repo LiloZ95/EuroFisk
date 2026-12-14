@@ -1,3 +1,4 @@
+import { disableMetaPixel, enableMetaPixel } from "./metaPixel";
 import { readStored, writeStored } from "./storage";
 
 /**
@@ -88,6 +89,8 @@ export function saveConsent(choice: ConsentChoice) {
   const stored: StoredConsent = { v: CONSENT_VERSION, ts: Date.now(), ...choice };
   writeStored(STORAGE_KEY, JSON.stringify(stored));
   gtag("consent", "update", signals(choice));
+  if (choice.marketing) enableMetaPixel();
+  else disableMetaPixel();
   if (previous?.analytics && !choice.analytics) clearCookies(["_ga", "_gid"]);
   if (previous?.marketing && !choice.marketing) clearCookies(["_gcl", "_fbp", "_fbc"]);
 }

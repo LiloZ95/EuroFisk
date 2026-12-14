@@ -15,6 +15,7 @@ import SEO_DATA from "@/content/seo.json";
 import CookieConsent, { useConsentCopy } from "@/app/components/CookieConsent";
 import { openConsentSettings } from "@/app/lib/consent";
 import { startOrderClickTracking } from "@/app/lib/orderTracking";
+import { metaPageView } from "@/app/lib/metaPixel";
 
 const SITE_URL = "https://www.eurofisk.se";
 const SEO_LANGS: Lang[] = ["sv", "en", "ar"];
@@ -57,6 +58,8 @@ export default function Root({ children }: { children: ReactNode }) {
 
   // One document-wide listener counts every click to the ordering site (GA4 event "bestall_klick").
   useEffect(() => { startOrderClickTracking(); }, []);
+  // Meta Pixel page views for page changes without a reload (does nothing until ad measurement is allowed).
+  useEffect(() => { metaPageView(); }, [location.pathname]);
 
   // Load the animation runtime only once the browser is idle, so it never competes with the first paint.
   useEffect(() => {

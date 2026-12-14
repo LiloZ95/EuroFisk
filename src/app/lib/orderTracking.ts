@@ -6,6 +6,8 @@
  * Consent: the event goes through gtag(), so the Google tag applies the visitor's choice
  * from the cookie banner (Consent Mode v2). Nothing here reads or writes cookies.
  */
+import { metaOrderClick } from "./metaPixel";
+
 const GA4_ID = "G-3HQ2XX05YR";
 const ORDER_HOST = "order.site";
 export const ORDER_CLICK_EVENT = "bestall_klick";
@@ -75,16 +77,21 @@ function onClick(event: MouseEvent) {
   }
   if (url.hostname !== ORDER_HOST && !url.hostname.endsWith(`.${ORDER_HOST}`)) return;
 
+  const where = placement(link);
+  const dish = itemFromUrl(url);
+  const language = document.documentElement.lang || "sv";
   gtag("event", ORDER_CLICK_EVENT, {
     send_to: GA4_ID,
-    knapp_plats: placement(link),
+    knapp_plats: where,
     knapp_text: (link.textContent ?? "").replace(/[↗\s]+/g, " ").trim().slice(0, 100),
-    ratt: itemFromUrl(url),
+    ratt: dish,
     leverans: url.searchParams.get("deliveryMethod") ?? "",
-    sprak: document.documentElement.lang || "sv",
+    sprak: language,
     sida: window.location.pathname,
     link_url: url.origin + url.pathname,
   });
+  // Only sends when the visitor allowed ad measurement; otherwise the pixel is not loaded.
+  metaOrderClick({ dish, placement: where, language });
 }
 
 let started = false;

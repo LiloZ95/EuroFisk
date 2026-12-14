@@ -3,6 +3,7 @@ import { LANGS, useLang, type Lang } from "@/app/lib/LangContext";
 import { LOGO_SIZE } from "@/app/lib/images";
 import { ROSENGARD_ASSETS } from "@/app/lib/rosengardAssets";
 import { OPEN_CONSENT_EVENT, readConsent, saveConsent, type ConsentChoice } from "@/app/lib/consent";
+import { enableMetaPixel } from "@/app/lib/metaPixel";
 import "@/styles/cookie-consent.css";
 
 const COPY: Record<Lang, {
@@ -93,7 +94,11 @@ export default function CookieConsent() {
     if (!saved) {
       setOpen(true);
       window.setTimeout(() => titleRef.current?.focus({ preventScroll: true }), 0);
-    } else setHasChoice(true);
+    } else {
+      setHasChoice(true);
+      // A visitor who allowed ad measurement on an earlier visit gets the Meta Pixel again.
+      if (saved.marketing) enableMetaPixel();
+    }
 
     const onOpen = () => {
       const current = readConsent();
