@@ -13,8 +13,8 @@ const COPY: Record<Lang, {
 }> = {
   sv: {
     label: "Cookie-inställningar",
-    title: "Vi använder cookies",
-    body: "Vi vill förstå hur sajten används och vilka annonser som fungerar. Det gör vi bara om du godkänner. Nödvändig lagring, till exempel ditt språkval, används alltid. Du kan ändra ditt val när som helst längst ner på sidan.",
+    title: "Hjälp oss att bli ännu bättre",
+    body: "Med ditt ja ser vi vad besökarna gillar på sajten och kan visa dig rätt erbjudanden i våra annonser. Du kan ändra dig när som helst längst ner på sidan.",
     acceptAll: "Godkänn alla",
     decline: "Neka",
     customize: "Anpassa",
@@ -30,8 +30,8 @@ const COPY: Record<Lang, {
   },
   en: {
     label: "Cookie settings",
-    title: "We use cookies",
-    body: "We want to understand how the site is used and which ads work. We only do this if you agree. Necessary storage, such as your language choice, is always used. You can change your choice at any time at the bottom of the page.",
+    title: "Help us get even better",
+    body: "With your yes, we can see what visitors like on the site and show you the right offers in our ads. You can change your mind at any time at the bottom of the page.",
     acceptAll: "Accept all",
     decline: "Decline",
     customize: "Customise",
@@ -47,8 +47,8 @@ const COPY: Record<Lang, {
   },
   ar: {
     label: "إعدادات ملفات تعريف الارتباط",
-    title: "نستخدم ملفات تعريف الارتباط",
-    body: "نريد أن نفهم كيف يُستخدم الموقع وأي الإعلانات تنجح. لا نفعل ذلك إلا بموافقتك. التخزين الضروري، مثل اختيار اللغة، يُستخدم دائمًا. يمكنك تغيير اختيارك في أي وقت أسفل الصفحة.",
+    title: "ساعدنا لنصبح أفضل",
+    body: "بموافقتك نعرف ما يعجب زوارنا في الموقع ونعرض لك العروض المناسبة في إعلاناتنا. يمكنك تغيير رأيك في أي وقت أسفل الصفحة.",
     acceptAll: "قبول الكل",
     decline: "رفض",
     customize: "تخصيص",
@@ -138,11 +138,13 @@ export default function CookieConsent() {
         </ul>
       )}
 
+      {/* Both choices are buttons of the same size on the first layer, as IMY and the EDPB require.
+          Accept sits at the end of the row (right in LTR, left in RTL) in the brand colour. */}
       <div className="cc-actions">
-        <button type="button" className="btn btn-primary btn-sm" onClick={() => decide({ analytics: true, marketing: true })}>{copy.acceptAll}</button>
         {custom
-          ? <button type="button" className="btn btn-primary btn-sm" onClick={() => decide(choice)}>{copy.save}</button>
-          : <button type="button" className="btn btn-primary btn-sm" onClick={() => decide({ analytics: false, marketing: false })}>{copy.decline}</button>}
+          ? <button type="button" className="btn btn-outline btn-sm" onClick={() => decide(choice)}>{copy.save}</button>
+          : <button type="button" className="btn btn-outline btn-sm" onClick={() => decide({ analytics: false, marketing: false })}>{copy.decline}</button>}
+        <button type="button" className="btn btn-primary btn-sm" onClick={() => decide({ analytics: true, marketing: true })}>{copy.acceptAll}</button>
         {!custom && <button type="button" className="cc-link" onClick={() => setCustom(true)}>{copy.customize}</button>}
       </div>
     </section>

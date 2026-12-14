@@ -14,11 +14,11 @@
 .cc-switch:checked::after{inset-inline-start:21px}
 .cc-switch:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .cc-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
-.cc-actions .btn{flex:1 1 140px}
+.cc-actions .btn{flex:1 1 130px;white-space:nowrap}
+.cc-actions .btn-outline{border-width:2px}
 .cc-link{flex:1 1 100%;min-height:44px;background:none;border:0;padding:0 4px;font:inherit;font-size:14.5px;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .cc-link:hover{color:var(--blue-700)}
 .cc-footer-link{background:none;border:0;padding:0;font:inherit;color:#fff;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media (min-width:720px){
-  .cc{inset-inline:auto;inset-inline-start:24px;bottom:24px;width:440px;padding:24px}
-  .cc-link{flex:0 0 auto}
+  .cc{inset-inline:auto;inset-inline-start:24px;bottom:24px;width:400px;padding:22px}
 }
