@@ -7,7 +7,7 @@
  * fbq('consent', 'revoke') stops all further sends for the rest of the visit.
  * https://developers.facebook.com/docs/meta-pixel/implementation/gdpr
  */
-export const META_PIXEL_ID = "";
+export const META_PIXEL_ID = "1661811008966953";
 
 type Fbq = ((...args: unknown[]) => void) & {
   callMethod?: (...args: unknown[]) => void;
