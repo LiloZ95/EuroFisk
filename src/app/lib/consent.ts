@@ -83,24 +83,11 @@ function clearCookies(prefixes: string[]) {
   }
 }
 
-/** Which button the visitor used: "Godkänn alla", "Endast nödvändiga" or "Spara val" under "Anpassa". */
-export type ConsentButton = "alla" | "nodvandiga" | "anpassa";
-
-export function saveConsent(choice: ConsentChoice, button: ConsentButton = "anpassa") {
+export function saveConsent(choice: ConsentChoice) {
   const previous = readConsent();
   const stored: StoredConsent = { v: CONSENT_VERSION, ts: Date.now(), ...choice };
   writeStored(STORAGE_KEY, JSON.stringify(stored));
   gtag("consent", "update", signals(choice));
-  // Counted in GA4 only when the visitor allowed statistics, so a "no" is never sent anywhere.
-  if (choice.analytics) {
-    gtag("event", "cookie_val", {
-      send_to: "G-3HQ2XX05YR",
-      knapp: button,
-      statistik: "ja",
-      annonsmatning: choice.marketing ? "ja" : "nej",
-      andrat_val: previous ? "ja" : "nej",
-    });
-  }
   if (previous?.analytics && !choice.analytics) clearCookies(["_ga", "_gid"]);
   if (previous?.marketing && !choice.marketing) clearCookies(["_gcl", "_fbp", "_fbc"]);
 }
