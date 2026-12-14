@@ -3,15 +3,17 @@
   <html lang="sv">
     <head>
       <meta charset="UTF-8" />
-      <!-- Keep CSP before executable scripts. Its hash authorizes only the initializer below. -->
+      <!-- Keep CSP before executable scripts. Its hash authorizes only the consent initializer below. -->
       <!-- Both CMS media hosts stay allowed so uploaded photos and videos retain their original URLs. -->
       <meta
         http-equiv="Content-Security-Policy"
-        content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-SADd6CkTx5zK+SH3J+XEB5MHv9cpDyKQRn0/OMLvuMw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://media.eurofisk.se https://pub-27ebb0d7e34a4e2cbbd3473981092938.r2.dev https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self' https://media.eurofisk.se https://pub-27ebb0d7e34a4e2cbbd3473981092938.r2.dev; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; form-action 'self';"
+        content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-gkywI53xrr9UEKh/96uRt0W/LpgRRMHnPCFu6H+evoA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://media.eurofisk.se https://pub-27ebb0d7e34a4e2cbbd3473981092938.r2.dev https://www.googletagmanager.com https://*.google-analytics.com; media-src 'self' https://media.eurofisk.se https://pub-27ebb0d7e34a4e2cbbd3473981092938.r2.dev; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; form-action 'self';"
       />
+      <!-- Consent Mode v2: every signal starts as denied, then a saved choice from the cookie banner is applied.
+           Must run before GTM. Keep in step with src/app/lib/consent.ts. The CSP hash above authorizes exactly this script. -->
+      <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied'}); gtag('set', 'ads_data_redaction', true); (function(){try{var c=JSON.parse(localStorage.getItem('eurofisk-consent'));if(c&&c.v===1&&typeof c.ts==='number'&&Date.now()-c.ts<=31536000000){var a=c.marketing===true?'granted':'denied';gtag('consent', 'update', {analytics_storage: c.analytics===true?'granted':'denied', ad_storage: a, ad_user_data: a, ad_personalization: a});}}catch(e){}})(); gtag('js', new Date());</script>
       <!-- Google tag: container owns the GA4 destination and automatic page views. -->
       <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NFVG8TKB"></script>
-      <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());</script>
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <!-- SEO_META_START — replaced per route by scripts/prerender-routes.mjs -->
       <title>EuroFisk Malmö | Färsk fisk i Rosengård</title>

@@ -1,0 +1,24 @@
+/* Cookie banner. Fixed to the bottom, never covers the whole page, follows the reading direction. */
+.cc{position:fixed;z-index:80;inset-inline:12px;bottom:12px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow-y:auto;background:#fff;color:var(--body);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 48px rgba(13,31,60,.24);padding:20px 20px 18px;font-family:var(--font)}
+.cc-title{font-size:18px;font-weight:700;color:var(--ink);margin:0 0 8px;outline:none}
+.cc-body{font-size:14.5px;line-height:1.55;color:var(--muted);margin:0}
+.cc-options{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.cc-opt{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--ice-50)}
+.cc-opt strong{display:block;font-size:15px;color:var(--ink)}
+.cc-opt span{display:block;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.cc-opt label{cursor:pointer}
+.cc-always{flex:none;font-size:13px;font-weight:600;color:var(--blue)!important}
+.cc-switch{flex:none;appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:999px;background:#B7C6DA;position:relative;cursor:pointer;transition:background .15s;margin:0}
+.cc-switch::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(13,31,60,.3);transition:inset-inline-start .15s}
+.cc-switch:checked{background:var(--blue)}
+.cc-switch:checked::after{inset-inline-start:21px}
+.cc-switch:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.cc-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.cc-actions .btn{flex:1 1 140px}
+.cc-link{flex:1 1 100%;min-height:44px;background:none;border:0;padding:0 4px;font:inherit;font-size:14.5px;font-weight:600;color:var(--blue);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cc-link:hover{color:var(--blue-700)}
+.cc-footer-link{background:none;border:0;padding:0;font:inherit;color:#fff;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (min-width:720px){
+  .cc{inset-inline:auto;inset-inline-start:24px;bottom:24px;width:440px;padding:24px}
+  .cc-link{flex:0 0 auto}
+}

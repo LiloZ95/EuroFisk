@@ -12,6 +12,8 @@ import { ROSENGARD_ASSETS } from "@/app/lib/rosengardAssets";
 import { ORDER_URL } from "@/app/lib/ordering";
 import { loadMotion, scrollToTop, startSmoothScroll } from "@/app/lib/motionRuntime";
 import SEO_DATA from "@/content/seo.json";
+import CookieConsent, { useConsentCopy } from "@/app/components/CookieConsent";
+import { openConsentSettings } from "@/app/lib/consent";
 
 const SITE_URL = "https://www.eurofisk.se";
 const SEO_LANGS: Lang[] = ["sv", "en", "ar"];
@@ -40,6 +42,7 @@ export default function Root({ children }: { children: ReactNode }) {
   const { lang } = useLang();
   const t = useT();
   const copy = useRosengardCopy();
+  const consentCopy = useConsentCopy();
   const location = useSiteLocation();
   const { branch, branchId, pathFor } = useBranch();
   const [navOpen, setNavOpen] = useState(false);
@@ -124,6 +127,7 @@ export default function Root({ children }: { children: ReactNode }) {
       {navOpen && <div id="mobile-navigation" className="mnav"><div className="wrap"><nav aria-label={t.navHome}>{navItems.map((item) => <SiteLink key={item.page} to={item.to} aria-current={currentPage === item.page ? "page" : undefined} onClick={() => setNavOpen(false)}>{item.label}</SiteLink>)}</nav><LanguageButtons /></div></div>}
     </header>
     <main id="content">{children}</main>
-    <footer className="site-footer"><div className="wrap fgrid"><div><img className="flogo" src={ROSENGARD_ASSETS.logoW} alt="EuroFisk" width={LOGO_SIZE.width} height={LOGO_SIZE.height} /><p className="ftag">{fmt(t.footerTagline, { area: branch.area })}</p></div><div><h2>{t.footerContact}</h2><p><a href={branch.mapsUrl} target="_blank" rel="noopener noreferrer">{branch.address}</a></p><p>{branch.hours.summary[lang]}</p><p><a href={branch.phoneHref} dir="ltr">{phoneDisplayFor(branch, lang)}</a></p><p className="social-links"><a href="https://www.instagram.com/euro.fisk/" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://www.facebook.com/Eurofisk" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="https://www.tiktok.com/@eurofisk" target="_blank" rel="noopener noreferrer">TikTok</a></p></div><div><h2>{t.footerNav}</h2><ul>{navItems.map((item) => <li key={item.page}><SiteLink to={item.to}>{item.label}</SiteLink></li>)}</ul></div><div><h2>{copy.order}</h2><a className="btn btn-primary btn-sm" href={ORDER_URL} target="_blank" rel="noopener noreferrer">{copy.order}<span aria-hidden="true">↗</span></a><p className="small">{copy.menuNote}</p></div></div><div className="wrap fbottom"><span><bdi>© 2026 Svensk Fiskhandel AB · Org.nr 559392-7345</bdi></span><LanguageButtons /></div></footer>
+    <footer className="site-footer"><div className="wrap fgrid"><div><img className="flogo" src={ROSENGARD_ASSETS.logoW} alt="EuroFisk" width={LOGO_SIZE.width} height={LOGO_SIZE.height} /><p className="ftag">{fmt(t.footerTagline, { area: branch.area })}</p></div><div><h2>{t.footerContact}</h2><p><a href={branch.mapsUrl} target="_blank" rel="noopener noreferrer">{branch.address}</a></p><p>{branch.hours.summary[lang]}</p><p><a href={branch.phoneHref} dir="ltr">{phoneDisplayFor(branch, lang)}</a></p><p className="social-links"><a href="https://www.instagram.com/euro.fisk/" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://www.facebook.com/Eurofisk" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="https://www.tiktok.com/@eurofisk" target="_blank" rel="noopener noreferrer">TikTok</a></p></div><div><h2>{t.footerNav}</h2><ul>{navItems.map((item) => <li key={item.page}><SiteLink to={item.to}>{item.label}</SiteLink></li>)}</ul></div><div><h2>{copy.order}</h2><a className="btn btn-primary btn-sm" href={ORDER_URL} target="_blank" rel="noopener noreferrer">{copy.order}<span aria-hidden="true">↗</span></a><p className="small">{copy.menuNote}</p></div></div><div className="wrap fbottom"><span><bdi>© 2026 Svensk Fiskhandel AB · Org.nr 559392-7345</bdi></span><button type="button" className="cc-footer-link" onClick={openConsentSettings}>{consentCopy.settings}</button><LanguageButtons /></div></footer>
+    <CookieConsent />
   </>;
 }
