@@ -14,6 +14,7 @@ import { loadMotion, scrollToTop, startSmoothScroll } from "@/app/lib/motionRunt
 import SEO_DATA from "@/content/seo.json";
 import CookieConsent, { useConsentCopy } from "@/app/components/CookieConsent";
 import { openConsentSettings } from "@/app/lib/consent";
+import { startOrderClickTracking } from "@/app/lib/orderTracking";
 
 const SITE_URL = "https://www.eurofisk.se";
 const SEO_LANGS: Lang[] = ["sv", "en", "ar"];
@@ -53,6 +54,9 @@ export default function Root({ children }: { children: ReactNode }) {
     setNavOpen(false);
     if (!location.hash) scrollToTop();
   }, [location.hash, location.pathname]);
+
+  // One document-wide listener counts every click to the ordering site (GA4 event "bestall_klick").
+  useEffect(() => { startOrderClickTracking(); }, []);
 
   // Load the animation runtime only once the browser is idle, so it never competes with the first paint.
   useEffect(() => {

@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { LANGS, useLang, type Lang } from "@/app/lib/LangContext";
 import { LOGO_SIZE } from "@/app/lib/images";
 import { ROSENGARD_ASSETS } from "@/app/lib/rosengardAssets";
-import { OPEN_CONSENT_EVENT, readConsent, saveConsent, type ConsentChoice } from "@/app/lib/consent";
+import { OPEN_CONSENT_EVENT, readConsent, saveConsent, type ConsentButton, type ConsentChoice } from "@/app/lib/consent";
 import "@/styles/cookie-consent.css";
 
 const COPY: Record<Lang, {
@@ -116,8 +116,8 @@ export default function CookieConsent() {
 
   if (!open) return null;
 
-  const decide = (next: ConsentChoice) => {
-    saveConsent(next);
+  const decide = (next: ConsentChoice, button: ConsentButton) => {
+    saveConsent(next, button);
     setChoice(next);
     setHasChoice(true);
     setOpen(false);
@@ -154,10 +154,10 @@ export default function CookieConsent() {
 
         {/* Both choices are buttons of the same size on the first layer, as IMY and the EDPB require. */}
         <div className="cc-actions">
-          <button type="button" className="btn btn-primary" onClick={() => decide({ analytics: true, marketing: true })}>{copy.acceptAll}</button>
+          <button type="button" className="btn btn-primary" onClick={() => decide({ analytics: true, marketing: true }, "alla")}>{copy.acceptAll}</button>
           {custom
-            ? <button type="button" className="btn btn-outline" onClick={() => decide(choice)}>{copy.save}</button>
-            : <button type="button" className="btn btn-outline" onClick={() => decide({ analytics: false, marketing: false })}>{copy.decline}</button>}
+            ? <button type="button" className="btn btn-outline" onClick={() => decide(choice, "anpassa")}>{copy.save}</button>
+            : <button type="button" className="btn btn-outline" onClick={() => decide({ analytics: false, marketing: false }, "nodvandiga")}>{copy.decline}</button>}
           {!custom && <button type="button" className="cc-link" onClick={() => setCustom(true)}>{copy.customize}</button>}
         </div>
       </section>
