@@ -76,12 +76,42 @@ export function metaPageView() {
   window.fbq?.("track", "PageView");
 }
 
+/**
+ * InitiateCheckout is counted once per visit (Meta should see one checkout start per visitor,
+ * not one per click). A visit is the browser tab's session: sessionStorage survives page
+ * changes and reloads in the same tab and is cleared when the tab closes. The flag is only
+ * written after the visitor allowed ad measurement. If storage is blocked, the in-memory flag
+ * still stops repeats until the next page load.
+ */
+const CHECKOUT_SENT_KEY = "eurofisk_meta_checkout_sent";
+let checkoutSent = false;
+
+function checkoutAlreadySent(): boolean {
+  if (checkoutSent) return true;
+  try {
+    return window.sessionStorage.getItem(CHECKOUT_SENT_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function markCheckoutSent() {
+  checkoutSent = true;
+  try {
+    window.sessionStorage.setItem(CHECKOUT_SENT_KEY, "1");
+  } catch {
+    // Storage blocked: the in-memory flag above is enough for this page load.
+  }
+}
+
 /** A click on an order button: Meta's standard "InitiateCheckout", since checkout continues on Wolt. */
 export function metaOrderClick(params: { dish: string; placement: string; language: string }) {
-  if (!granted) return;
-  window.fbq?.("track", "InitiateCheckout", {
+  if (!granted || checkoutAlreadySent() ||
+      typeof window.fbq !== "function") return;
+  window.fbq("track", "InitiateCheckout", {
     content_name: params.dish,
     content_category: params.placement,
     language: params.language,
   });
+  markCheckoutSent();
 }

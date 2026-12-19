@@ -90,7 +90,8 @@ function onClick(event: MouseEvent) {
     sida: window.location.pathname,
     link_url: url.origin + url.pathname,
   });
-  // Only sends when the visitor allowed ad measurement; otherwise the pixel is not loaded.
+  // Only sends when the visitor allowed ad measurement (otherwise the pixel is not loaded),
+  // and only on the first order click of the visit. bestall_klick above still counts every click.
   metaOrderClick({ dish, placement: where, language });
 }
 
